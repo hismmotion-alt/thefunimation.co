@@ -2380,3 +2380,23 @@ html.lenis { scroll-behavior: auto !important; }
 @media (max-width: 560px) {
   .team-grid { grid-template-columns: 1fr; }
 }
+
+/* Featured case study and production-art comparisons. */
+.work-card.work-card-lead {grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+.work-card-lead .work-card-body {padding:clamp(24px,4vw,52px)}
+.work-card-lead .work-card-body h3 {font-size:clamp(24px,3vw,42px);line-height:1.12}
+.case-process h2 {font-size:clamp(26px,3vw,38px);letter-spacing:-.6px}
+.case-process .project-scenes-head {margin-bottom:24px}
+.case-process-pair {padding:22px 0;border-top:1px solid rgba(14,17,22,.14)}
+.case-process .case-process-pair h3 {font-size:clamp(19px,2vw,25px);margin:0 0 5px}
+.case-process-pair>p {max-width:70ch;margin:0 0 15px}
+.case-process-images {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.case-process-images figure {margin:0;min-width:0}
+.case-process-images a {display:block;overflow:hidden;border-radius:14px;background:#f5f5f4}
+.case-process-images a:focus-visible {outline:3px solid var(--purple);outline-offset:4px}
+.case-process-images img {display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:contain}
+.case-process-images figcaption {font-size:.875rem;font-weight:600;color:#474963;padding:8px 2px 0}
+@media (max-width:700px) {
+  .work-card.work-card-lead,.case-process-images {grid-template-columns:minmax(0,1fr)}
+  .case-process-images {gap:17px}
+}

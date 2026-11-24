@@ -1,0 +1,84 @@
+{
+  "slug": "autism-mediation-explainer",
+  "title": "Autism Mediation",
+  "metaTitle": "Autism Mediation Explainer Animation Case Study | Funimation",
+  "description": "Watch You’re Not Alone, a 45-second 2D explainer by Funimation for Autism Mediation, LLC. Explore the finished film, illustrations and original storyboard sketches.",
+  "kicker": "Featured Case Study · Family Advocacy",
+  "h1": "Autism Mediation — You’re Not Alone",
+  "stake": "A 45-second 2D explainer that shows families they don’t have to navigate special education on their own.",
+  "challenge": "Autism Mediation, LLC needed a homepage film that would speak to parents facing school meetings, evaluations, and unfamiliar paperwork without giving them another list to work through.",
+  "approach": "We made the paperwork a visual metaphor: stacks of blue papers grow around a parent, then open into a warm path toward a conversation. Gentle camera movement and quieter character gestures give the story room to breathe.",
+  "result": "The finished film takes viewers from a crowded desk to a family walking together, then closes with an invitation to book a consultation.",
+  "client": "Autism Mediation, LLC",
+  "deliverables": "Storyboard, custom illustration, 2D character animation, 45-second homepage explainer",
+  "focus": "Autism advocacy, special education and family support",
+  "poster": "thumbnails/autism-mediation.webp",
+  "video": "work/autism-mediation-explainer/youre-not-alone.mp4",
+  "videoName": "You’re Not Alone — Autism Mediation, LLC",
+  "videoDuration": "PT45S",
+  "videoDimensions": [
+    1280,
+    720
+  ],
+  "processPairs": [
+    {
+      "title": "Paperwork builds up",
+      "caption": "The opening places school paperwork in the foreground while a child plays nearby. The stack becomes the visual thread for the story.",
+      "sketch": {
+        "src": "work/autism-mediation-explainer/paperwork-sketch.webp",
+        "alt": "Pencil sketch of a parent at a desk with a child playing beside her",
+        "width": 698,
+        "height": 403
+      },
+      "art": {
+        "src": "work/autism-mediation-explainer/paperwork-art.webp",
+        "alt": "Finished illustration of a parent surrounded by paperwork while a child plays",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "title": "A conversation changes the pace",
+      "caption": "The consultation brings the family and the advisor together in one frame. Warmer colors and calmer staging make the shift feel clear.",
+      "sketch": {
+        "src": "work/autism-mediation-explainer/consultation-sketch.webp",
+        "alt": "Pencil storyboard of an advisor speaking with a family on a couch",
+        "width": 698,
+        "height": 403
+      },
+      "art": {
+        "src": "work/autism-mediation-explainer/consultation-art.webp",
+        "alt": "Finished illustration of the family meeting with the advisor",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "title": "A path forward",
+      "caption": "In the last scene, a winding path replaces the piles of paper. The family moves forward together through an open landscape.",
+      "sketch": {
+        "src": "work/autism-mediation-explainer/path-forward-sketch.webp",
+        "alt": "Pencil storyboard of a family walking hand in hand along a path",
+        "width": 680,
+        "height": 394
+      },
+      "art": {
+        "src": "work/autism-mediation-explainer/path-forward-art.webp",
+        "alt": "Finished illustration of a family walking together through a sunny landscape",
+        "width": 1280,
+        "height": 720
+      }
+    }
+  ],
+  "card": {
+    "href": "/work/autism-mediation-explainer/",
+    "filters": "explainer character motion",
+    "img": "/thumbnails/autism-mediation.webp",
+    "alt": "Illustrated family walking hand in hand along a sunlit path",
+    "tags": "2D Explainer · Family Advocacy",
+    "title": "Autism Mediation — You’re Not Alone",
+    "copy": "A 45-second animated explainer that follows a family from overwhelming paperwork to a clearer next step.",
+    "width": 960,
+    "height": 540
+  }
+}

@@ -1,9 +1,12 @@
 import { optimizeImages } from './optimize-images.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { registerPhase2 } from './phase2-pages.mjs';
 import { registerPhase3 } from './phase3-pages.mjs';
 
+const OUTPUT_ROOT = fileURLToPath(new URL('../', import.meta.url));
+const AUTISM_MEDIATION = JSON.parse(fs.readFileSync(new URL('./autism-mediation-project.json', import.meta.url), 'utf8'));
 const SCOUTER_PROJECT = JSON.parse(fs.readFileSync(new URL('./scouter-project.json', import.meta.url), 'utf8'));
 
 const ORG_SCHEMA = {
@@ -191,6 +194,7 @@ function bazaarGallery(items = BAZAAR_ICONS) {
 }
 
 function page({ title, description, canonical, ogImage, ogAlt, ogType = 'website', current, schema = [], bodyClass = '', bodyAttrs = '', extraHead = '', body }) {
+  const motionLite = bodyAttrs.includes('data-motion-lite');
   const graph = [ORG_SCHEMA, {
     '@type': 'WebSite',
     '@id': 'https://thefunimation.co/#website',
@@ -279,7 +283,7 @@ function serviceSchema(name, serviceType, url, description) {
 }
 
 function writePage(rel, html) {
-  const dest = path.join('/workspace', rel, 'index.html');
+  const dest = path.join(OUTPUT_ROOT, rel, 'index.html');
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, optimizeImages(html));
   console.log('wrote', dest);
@@ -803,6 +807,7 @@ ${cta('Ready to Make Your Website More Interactive?', 'Whether you need website 
 });
 
 const workCards = [
+  AUTISM_MEDIATION.card,
   SCOUTER_PROJECT.card,
   { href: '/work/before-health-ai-healthcare-explainer/', filters: 'explainer product', img: '/3rd%20project/cover.png', alt: 'Before Health Intelligence cover', tags: 'AI Healthcare · Explainer', title: 'Before Health Intelligence — AI Healthcare Explainer', copy: 'Making predictive health technology clear through approachable characters and modern visual storytelling.' },
   { href: '/work/sela-cloud-explainer-video/', filters: 'explainer product', img: '/4th%20project/cover.png', alt: 'Sela Cloud cover', tags: 'Cloud & AI · Explainer', title: 'Sela Cloud — Cloud & AI Explainer Animation', copy: 'Simplifying cloud infrastructure and AI services for business and technical audiences.' },
@@ -846,7 +851,7 @@ const workHub = page({
     </div>
     <div class="work-grid" style="margin-top:28px">
       ${workCards.map(card => `<a class="work-card" href="${card.href}" data-filters="${card.filters}">
-        <img src="${card.img}" alt="${escape(card.alt)}" loading="lazy" decoding="async">
+        <img src="${card.img}"${card.width && card.height ? ` width="${card.width}" height="${card.height}"` : ''} alt="${escape(card.alt)}" loading="lazy" decoding="async">
         <div class="work-card-body">
           <div class="work-tags"><span class="work-tag">${card.tags}</span></div>
           <h3>${card.title}</h3>
@@ -877,7 +882,7 @@ const workHub = page({
 ${cta('Like What You See? Let’s Create Something Together', 'If you have a product, feature, campaign, website, or idea that needs animation, tell us what you are trying to communicate.')}`
 });
 
-function casePage({ slug, title, metaTitle, description, kicker, h1, stake, challenge, approach, result, client, deliverables, focus, website, poster, video, scenes, videoName, rive, stackedScenes = false, sceneTitle = 'Visual scenes', sceneDescription = 'Selected frames from the animation’s visual development', sceneAlts = [], sceneDimensions = [] }) {
+function casePage({ slug, title, metaTitle, description, kicker, h1, stake, challenge, approach, result, client, deliverables, focus, website, poster, video, scenes, videoName, rive, stackedScenes = false, sceneTitle = 'Visual scenes', sceneDescription = 'Selected frames from the animation’s visual development', sceneAlts = [], sceneDimensions = [], processPairs, videoDuration, videoDimensions = [1920,1080] }) {
   const canonical = `https://thefunimation.co/work/${slug}/`;
   const schema = [{
     '@type': 'CreativeWork',
@@ -892,7 +897,8 @@ function casePage({ slug, title, metaTitle, description, kicker, h1, stake, chal
       name: videoName || h1,
       description,
       thumbnailUrl: `https://thefunimation.co/${poster}`,
-      contentUrl: `https://thefunimation.co/${video}`
+      contentUrl: `https://thefunimation.co/${video}`,
+      ...(videoDuration ? { duration: videoDuration } : {})
     });
   }
   const sceneHtml = scenes ? `<section class="project-scenes${stackedScenes ? ' project-scenes-stacked' : ''}">
@@ -904,12 +910,28 @@ function casePage({ slug, title, metaTitle, description, kicker, h1, stake, chal
       ${scenes.map((src, i) => `<a href="/${src}" target="_blank" rel="noopener noreferrer"><img src="/${src}" alt="${escape(sceneAlts[i] || `${client} visual scene ${i + 1}`)}"${sceneDimensions[i] ? ` width="${sceneDimensions[i][0]}" height="${sceneDimensions[i][1]}"` : ''} loading="lazy" decoding="async"></a>`).join('\n      ')}
     </div>
   </section>` : '';
+  const processHtml = processPairs ? `<section class="project-scenes case-process" aria-labelledby="processTitle">
+    <div class="project-scenes-head">
+      <h2 id="processTitle">From storyboard to screen</h2>
+      <p>Original pencil boards alongside the finished illustrations.</p>
+    </div>
+    ${processPairs.map(pair => `<section class="case-process-pair">
+      <h3>${escape(pair.title)}</h3>
+      <p>${escape(pair.caption)}</p>
+      <div class="case-process-images">
+        ${[[pair.sketch, 'Storyboard sketch'], [pair.art, 'Finished visual']].map(([img, label]) => `<figure>
+          <a href="/${img.src}"><img src="/${img.src}" alt="${escape(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy" decoding="async"></a>
+          <figcaption>${label}</figcaption>
+        </figure>`).join('\n')}
+      </div>
+    </section>`).join('\n')}
+  </section>` : '';
   const media = rive
     ? `<div class="case-stage-media case-stage-stills">
       ${BAZAAR_ICONS.slice(0, 3).map(item => `<img src="${item.frame}" alt="Bazaar brand icon, static art frame" width="800" height="800" loading="eager" decoding="async">`).join('\n      ')}
     </div>`
     : `<div class="case-stage-media project-media" data-hydrate-media>
-    <video controls preload="none" poster="/${poster}" width="1920" height="1080">
+    <video controls playsinline preload="none" poster="/${poster}" width="${videoDimensions[0]}" height="${videoDimensions[1]}">
       <source data-src="/${video}" type="video/mp4">
       Your browser does not support HTML video.
     </video>
@@ -957,11 +979,13 @@ function casePage({ slug, title, metaTitle, description, kicker, h1, stake, chal
     ${rest}`
       : `${stage}
     ${sceneHtml}
+    ${processHtml}
     ${rest}`
   });
 }
 
 const scouter = casePage(SCOUTER_PROJECT);
+const autismMediation = casePage(AUTISM_MEDIATION).replace(/[ \t]+$/gm, '');
 
 const beforeHealth = casePage({
   slug: 'before-health-ai-healthcare-explainer',
@@ -1171,12 +1195,18 @@ const contact = page({
 ${cta('Have an Idea? Let’s Make It Move.', 'Have a product, feature, campaign or story that needs animation? Let’s turn it into something clear, useful and memorable.')}`
 });
 
+if (process.argv.includes('--autism-mediation')) {
+  writePage(`work/${AUTISM_MEDIATION.slug}`, autismMediation);
+  process.exit(0);
+}
+
 writePage('services', servicesHub);
 writePage('services/explainer-videos', explainer);
 writePage('services/saas-product-animation', saas);
 writePage('services/interactive-web-animation', interactive);
 writePage('work', workHub);
 writePage('work/scouter-app-motion-illustration', scouter);
+writePage(`work/${AUTISM_MEDIATION.slug}`, autismMediation);
 writePage('work/before-health-ai-healthcare-explainer', beforeHealth);
 writePage('work/sela-cloud-explainer-video', sela);
 writePage('work/bazaar-interactive-icon-animation', bazaar);
@@ -1211,6 +1241,7 @@ const urls = [
   'https://thefunimation.co/services/interactive-web-animation/',
   'https://thefunimation.co/work/',
   'https://thefunimation.co/work/scouter-app-motion-illustration/',
+  `https://thefunimation.co/work/${AUTISM_MEDIATION.slug}/`,
   'https://thefunimation.co/work/before-health-ai-healthcare-explainer/',
   'https://thefunimation.co/work/sela-cloud-explainer-video/',
   'https://thefunimation.co/work/bazaar-interactive-icon-animation/',
@@ -1223,11 +1254,11 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((loc, i) => `  <url>
     <loc>${loc}</loc>
-    <lastmod>${['https://thefunimation.co/', 'https://thefunimation.co/work/', 'https://thefunimation.co/work/scouter-app-motion-illustration/'].includes(loc) ? '2026-10-14' : '2026-09-04'}</lastmod>
+    <lastmod>${['https://thefunimation.co/', 'https://thefunimation.co/work/', `https://thefunimation.co/work/${AUTISM_MEDIATION.slug}/`].includes(loc) ? '2026-11-24' : loc.endsWith('/scouter-app-motion-illustration/') ? '2026-10-14' : '2026-09-04'}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>${i === 0 ? '1.0' : loc.includes('/services/') || loc.includes('/work/') || loc.includes('/contact/') || loc.includes('/about/') || loc.includes('/process/') || loc.includes('/industries/') || loc === 'https://thefunimation.co/blog/' ? '0.8' : '0.7'}</priority>
   </url>`).join('\n')}
 </urlset>
 `;
-fs.writeFileSync('/workspace/sitemap.xml', sitemap);
+fs.writeFileSync(path.join(OUTPUT_ROOT, 'sitemap.xml'), sitemap);
 console.log('updated sitemap.xml');
