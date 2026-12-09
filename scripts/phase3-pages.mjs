@@ -1,3 +1,4 @@
+import { healthcareBody } from './healthcare-page.mjs';
 import { primaryNav } from './primary-nav.mjs';
 import { optimizeImages } from './optimize-images.mjs';
 import fs from 'node:fs';
@@ -137,7 +138,7 @@ function proofStrip({ video, poster, stills = [], label = 'Work in motion' }) {
 </section>`;
 }
 
-function page({ title, description, canonical, ogImage, ogAlt, ogType = 'website', current, schema = [], bodyAttrs = 'data-motion-lite', body }) {
+function page({ title, description, canonical, ogImage, ogAlt, ogType = 'website', current, schema = [], bodyAttrs = 'data-motion-lite', extraHead = '', body }) {
   const graph = [ORG_SCHEMA, {
     '@type': 'WebSite',
     '@id': 'https://thefunimation.co/#website',
@@ -194,6 +195,7 @@ function page({ title, description, canonical, ogImage, ogAlt, ogType = 'website
 ${motionLite ? '' : '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>\n'}<link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
+${extraHead}
 <script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)}
 </script>
@@ -386,94 +388,16 @@ ${ctaFn('Not sure which page fits?', 'Tell us the product and who needs to under
 
   const healthcare = pageLite({
     title: 'Healthcare Explainer Videos in Los Angeles | Funimation Studio',
-    description: 'Funimation Studio in Los Angeles makes healthcare explainer videos for hospitals and healthtech startups. See patient education and product films for Hancock Health and Before Health Intelligence.',
+    description: 'Watch healthcare explainer videos from Funimation Studio in Los Angeles. Explore films about patient care, health technology, public health, and mental health.',
     canonical: 'https://thefunimation.co/industries/healthcare/',
     current: 'services',
-    ogImage: 'https://thefunimation.co/3rd%20project/cover.png',
-    ogAlt: 'Before Health Intelligence healthcare explainer by Funimation',
+    ogImage: 'https://thefunimation.co/industries/healthcare/media/hancock-community-care.webp',
+    ogAlt: 'A scene from the Hancock Health film showing three people in a clinic corridor',
     schema: [serviceFn('Healthcare animation', 'Animation for healthcare organizations', 'https://thefunimation.co/industries/healthcare/', 'Explainer videos and product animation for healthcare organizations, clinical products, and patient education.')],
-    body: `<header class="page-hero">
-  <div class="section-inner">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/industries/">Industries</a><span>/</span><span>Healthcare</span></nav>
-    <p class="page-kicker">Healthcare</p>
-    <h1>Healthcare explainer videos for patients and care teams</h1>
-    <p class="lead">Funimation Studio in Los Angeles makes 2D explainer videos for hospitals, public health teams, and healthcare startups. We help patients know what to expect from care and help clinical teams show how a product works.</p>
-    ${heroCtas}
-  </div>
-</header>
-${proofFn({
-  video: '/3rd%20project/before-health-web.mp4',
-  poster: '/3rd%20project/cover.png',
-  stills: [
-    { src: '/2nd%20project/cover.png', alt: 'Hancock Health healthcare explainer still' },
-    { src: '/8th%20project/cover-08.png', alt: 'Secufy SOS personal safety explainer still' }
-  ],
-  label: 'Healthcare and safety work'
-})}
-<section class="section" style="background:#fff">
-  <div class="section-inner copy-block">
-    <h2 class="section-title">Care is easier to choose when people can see it</h2>
-    <p>Patients, clinicians, and buyers do not share the same vocabulary. A predictive model, a community hospital network, or a safety app can all be true and still feel distant. We build healthcare animation around the moment someone needs to understand what happens next — not around a generic “medical look.”</p>
-    <p>That is the brief behind <a href="/work/before-health-ai-healthcare-explainer/">Before Health Intelligence</a>: wearable data and earlier intervention, told as everyday health moments instead of algorithm slides. It is also the brief behind <a href="/work/hancock-health-explainer-animation/">Hancock Health</a>, where community care had to feel human rather than institutional.</p>
-    <h3>How long does a 60-second healthcare explainer take?</h3>
-    <p>A 60-second healthcare explainer typically takes <strong>10–25 days</strong>. We review the script and storyboard with your team before animation so your clinical reviewer can check terminology and patient instructions. The number of scenes and the time needed for approvals shape the schedule.</p>
-    <p>To <a class="timeline-link" href="/contact/">request a project timeline</a>, share your target launch date and any patient materials or approved script you already have.</p>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title center">Choose the option that matches the audience</h2>
-    <div class="plans-grid">
-      <article class="plan-card">
-        <h3>Patient education</h3>
-        <p>For Hancock Health, we collaborated with Moov Studio on a character-led film that introduces patients to the network’s community care services.</p>
-        <p><a href="/work/hancock-health-explainer-animation/" class="service-more">Watch the Hancock Health film →</a></p>
-      </article>
-      <article class="plan-card">
-        <h3>Clinical products</h3>
-        <p>Product and AI stories that stay accurate enough for a mixed clinical and consumer audience.</p>
-        <p><a href="/services/saas-product-animation/" class="service-more">Product animation →</a></p>
-      </article>
-      <article class="plan-card">
-        <h3>Safety and care apps</h3>
-        <p>Flows that have to be obvious under stress — the <a href="/work/secufy-sos-personal-safety-explainer/">Secufy SOS</a> problem, solved with clear steps instead of fear.</p>
-        <p><a href="/services/app-motion-design/" class="service-more">App motion →</a></p>
-      </article>
-    </div>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner">
-    <h2 class="section-title">Services healthcare teams actually use</h2>
-    <div class="services-grid">
-      <a class="service-card" href="/services/explainer-videos/"><h3>Explainer Videos</h3><p>A shared story for patients, families, or hospital marketing that does not read like a pamphlet.</p><span class="service-more">Explore service →</span></a>
-      <a class="service-card" href="/services/character-animation/"><h3>Character Animation</h3><p>Guides and patients who make a clinical idea feel human without turning it into a cartoon.</p><span class="service-more">Explore service →</span></a>
-      <a class="service-card" href="/services/app-motion-design/"><h3>App Motion Design</h3><p>Onboarding and micro-interactions for care and safety products where every extra step costs trust.</p><span class="service-more">Explore service →</span></a>
-    </div>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title">Work from healthcare and adjacent care</h2>
-    <div class="work-grid">
-      <a class="work-card" href="/work/before-health-ai-healthcare-explainer/"><img src="/3rd%20project/cover.png" alt="Before Health Intelligence" loading="lazy"><div class="work-card-body"><h3>Before Health Intelligence</h3><p>Predictive AI and wearables, told as everyday health moments.</p></div></a>
-      <a class="work-card" href="/work/hancock-health-explainer-animation/"><img src="/2nd%20project/cover.png" alt="Hancock Health" loading="lazy"><div class="work-card-body"><h3>Hancock Health</h3><p>Community-focused care that feels approachable, not institutional.</p></div></a>
-      <a class="work-card" href="/work/secufy-sos-personal-safety-explainer/"><img src="/8th%20project/cover-08.png" alt="Secufy SOS" loading="lazy"><div class="work-card-body"><h3>Secufy SOS</h3><p>Emergency alerts and live location, kept calm and usable.</p></div></a>
-    </div>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner">
-    <h2 class="section-title center">Questions we hear from healthcare teams</h2>
-    ${faqFn([
-      { q: 'Can animation stay accurate enough for healthcare?', a: 'Yes — when the script is reviewed against what you can actually claim. We write for clarity first, then leave room for clinical or compliance review before animation locks.' },
-      { q: 'Do you only make patient-facing videos?', a: 'No. We also explain clinical products, AI features, and safety apps to mixed audiences — the Before Health and Secufy kind of brief.' },
-      { q: 'What about climate or public-health education?', a: 'We have made research-led explainers as well, including the ISMED-CLIM climate-health series. If the audience is the public, the same craft applies.' }
-    ])}
-  </div>
-</section>
-${moreIndustries('health')}
-${ctaFn('Building a healthcare story that needs to stay clear?', 'Tell us who has to understand it — patients, clinicians, or buyers. We will help shape the right animation approach.')}`
+    extraHead: `<link rel="preload" as="image" href="/industries/healthcare/media/hancock-community-care.webp">
+<link rel="stylesheet" href="/css/healthcare.css">
+<script src="/js/healthcare-films.js" defer></script>`,
+    body: healthcareBody
   });
 
   const agtech = pageLite({
