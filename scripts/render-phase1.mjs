@@ -685,19 +685,25 @@ ${proofStrip({
 ${cta('Have a SaaS Product That Needs a Better Story?', 'Whether you are launching a new feature, improving your homepage, supporting sales, or explaining a complex workflow, Funimation can turn your product into a clear visual story.')}`
 });
 
+const eaniPlayer = `<iframe src="https://embed.rivelink.wasmer.app/player.html?src=https%3A%2F%2Fraw.githubusercontent.com%2FZoroluffy07%2FEANI-Emotion%2Fmain%2F18%2520OCT%2520EANI%2520SUN.riv&amp;artboard=Eani_Interactive_Showcase&amp;machine=Emotion_Buttons_SM&amp;fit=contain&amp;bg=transparent"
+        title="EANI character animation with interactive emotion buttons"
+        width="2486" height="2199" loading="lazy" allow="autoplay"></iframe>`;
+
 const interactive = page({
-  title: 'Interactive Web Animation Studio | Rive & Lottie Experts - Funimation',
-  description: 'Interactive website animation, Rive, and Lottie design for landing pages and product sites. Lightweight, on-brand motion that boosts engagement and conversion.',
+  title: 'Rive & Lottie Animation Studio in Los Angeles | Funimation',
+  description: 'Explore interactive Rive character animation, Lottie UI motion, and animated icons for websites and apps. Try EANI and see Funimation Studio’s work in Los Angeles.',
   canonical: 'https://thefunimation.co/services/interactive-web-animation/',
+  ogImage: 'https://thefunimation.co/thumbnails/eani-rive-character.png',
+  ogAlt: 'EANI giving a two-finger salute beside the expression controls',
   current: 'services',
-  schema: [serviceSchema('Interactive web animation', 'Rive and Lottie animation', 'https://thefunimation.co/services/interactive-web-animation/', 'Interactive website motion, Rive, Lottie, and scroll animation for product sites.')],
+  schema: [serviceSchema('Interactive web animation', 'Rive and Lottie animation', 'https://thefunimation.co/services/interactive-web-animation/', 'Interactive Rive characters, animated icons, and Lottie UI animation for websites and apps.')],
   bodyAttrs: 'data-motion-lite',
   body: `<header class="page-hero">
   <div class="section-inner">
     <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/services/">Services</a><span>/</span><span>Interactive Web Animation</span></nav>
-    <p class="page-kicker">Rive &amp; Lottie</p>
-    <h1>Web motion that responds — not just decorates.</h1>
-    <p class="lead">Make your website more engaging with interactive web animation built around your brand and user experience. Funimation creates website motion design, scroll animation, interactive UI elements, Rive experiences, and Lottie animation that help visitors understand, explore, and connect with your digital product.</p>
+    <p class="page-kicker">Funimation Studio · Los Angeles</p>
+    <h1>Rive and Lottie animation for websites and apps</h1>
+    <p class="lead">We build Rive characters that react to a tap and Lottie animations for onboarding, icons, and product interfaces. Try EANI’s expressions below or explore the interactive icons we made for Bazaar.</p>
     ${HERO_CTAS}
   </div>
 </header>
@@ -732,17 +738,13 @@ ${proofStrip({
 <section class="section" style="background:#fff">
   <div class="section-inner copy-block">
     <h2 class="section-title">Rive and Lottie Animation for Modern Products</h2>
-    <p>Rive and Lottie give product teams practical ways to bring custom motion into digital interfaces. We design animation with implementation in mind, so the final assets can work as part of the experience rather than as isolated video files.</p>
-    <p>Rive is particularly useful when an animation needs to respond to interaction or state changes. Lottie is well suited to lightweight interface animation and reusable motion assets. We can help determine which approach fits the experience, create the animation, and work with your design or development team on the final implementation requirements.</p>
+    <p>An onboarding screen might need a short looping illustration. A character like EANI needs to respond each time someone picks a different expression. We use Lottie for playback and Rive state machines for interactions like these.</p>
     <figure class="eani-demo" id="eani">
       <figcaption>
-        <h3>EANI’s interactive expressions</h3>
+        <h3><a href="/work/eani-rive-character-animation/">EANI’s interactive Rive character</a></h3>
         <p>Choose Happy, Curious, or Talking to see EANI change expression.</p>
       </figcaption>
-      <iframe src="https://embed.rivelink.wasmer.app/player.html?src=https%3A%2F%2Fraw.githubusercontent.com%2FZoroluffy07%2FEANI-Emotion%2Fmain%2F18%2520OCT%2520EANI%2520SUN.riv&amp;artboard=Eani_Interactive_Showcase&amp;machine=Emotion_Buttons_SM&amp;fit=contain&amp;bg=transparent"
-        title="EANI character animation with interactive emotion buttons"
-        width="2486" height="2199" loading="lazy" allow="autoplay"></iframe>
-      <a href="https://embed.rivelink.wasmer.app/player.html?src=https%3A%2F%2Fraw.githubusercontent.com%2FZoroluffy07%2FEANI-Emotion%2Fmain%2F18%2520OCT%2520EANI%2520SUN.riv&amp;artboard=Eani_Interactive_Showcase&amp;machine=Emotion_Buttons_SM&amp;fit=contain&amp;bg=transparent" target="_blank" rel="noopener noreferrer">Open a larger version of the demo</a>
+      ${eaniPlayer}
     </figure>
   </div>
 </section>
@@ -816,11 +818,59 @@ ${proofStrip({
 ${cta('Ready to Make Your Website More Interactive?', 'Whether you need website motion design, scroll animation, Rive, Lottie, or custom interactive storytelling, Funimation can create motion that fits your brand and supports the user journey.')}`
 });
 
+const eani = page({
+  title: 'EANI Interactive Rive Character Animation | Funimation Studio',
+  description: 'Try EANI, an interactive Rive character for an English practice app. Choose among eleven expressions and gestures and see how the character responds.',
+  canonical: 'https://thefunimation.co/work/eani-rive-character-animation/',
+  current: 'work',
+  bodyAttrs: 'data-motion-lite',
+  bodyClass: 'case-page',
+  ogImage: 'https://thefunimation.co/thumbnails/eani-rive-character.png',
+  ogAlt: 'EANI giving a two-finger salute beside the expression controls',
+  schema: [{
+    '@type': 'CreativeWork',
+    '@id': 'https://thefunimation.co/work/eani-rive-character-animation/#project',
+    name: 'EANI interactive Rive character animation',
+    url: 'https://thefunimation.co/work/eani-rive-character-animation/',
+    description: 'Try EANI, an interactive Rive character for an English practice app. Choose among eleven expressions and gestures and see how the character responds.',
+    image: 'https://thefunimation.co/thumbnails/eani-rive-character.png',
+    inLanguage: 'en',
+    genre: 'Interactive character animation',
+    isPartOf: { '@id': 'https://thefunimation.co/#website' }
+  }, {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://thefunimation.co/' },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://thefunimation.co/work/' },
+      { '@type': 'ListItem', position: 3, name: 'EANI', item: 'https://thefunimation.co/work/eani-rive-character-animation/' }
+    ]
+  }],
+  body: `<main>
+  <header class="case-stage eani-project">
+    <div class="case-stage-copy">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/work/">Work</a><span>/</span><span aria-current="page">EANI</span></nav>
+      <h1>Meet EANI, an interactive Rive character</h1>
+      <p class="case-stake">EANI is a conversation partner for people practicing English. A raised eyebrow, a wink, or a two-finger salute gives the same character a different tone. Choose an expression to try it.</p>
+    </div>
+    <div class="eani-demo" id="eani">${eaniPlayer}</div>
+  </header>
+  <section class="section eani-details">
+    <div class="section-inner copy-block">
+      <h2 class="section-title">One character, eleven expressions and gestures</h2>
+      <p>Start with Idle, then switch between Curious and Confident. Watch how the eyes and mouth change the pose. Select Celebration or Vsign to see how a hand gesture carries the reaction beyond the face.</p>
+      <p>A Rive state machine connects the buttons to the character’s animated states. You choose which reaction plays next, so you can explore the performance in any order.</p>
+      <p><a class="btn-secondary" href="/services/interactive-web-animation/">Explore Rive and Lottie animation services</a></p>
+    </div>
+  </section>
+</main>`
+});
+
 const workCards = [
   AUTISM_MEDIATION.card,
   SCOUTER_PROJECT.card,
   { href: '/work/before-health-ai-healthcare-explainer/', filters: 'explainer product', img: '/3rd%20project/cover.png', alt: 'Before Health Intelligence cover', tags: 'AI Healthcare · Explainer', title: 'Before Health Intelligence — AI Healthcare Explainer', copy: 'Making predictive health technology clear through approachable characters and modern visual storytelling.' },
   { href: '/work/sela-cloud-explainer-video/', filters: 'explainer product', img: '/4th%20project/cover.png', alt: 'Sela Cloud cover', tags: 'Cloud & AI · Explainer', title: 'Sela Cloud — Cloud & AI Explainer Animation', copy: 'Simplifying cloud infrastructure and AI services for business and technical audiences.' },
+  { href: '/work/eani-rive-character-animation/', filters: 'interactive character app', img: '/thumbnails/eani-rive-character.png', width: 1200, height: 630, alt: 'EANI giving a two-finger salute beside the expression controls', tags: 'Character · Rive', title: 'EANI — Interactive Rive Character Animation', copy: 'Choose an expression and see how this English practice companion reacts, from a curious glance to a celebratory gesture.' },
   { href: '/work/bazaar-interactive-icon-animation/', filters: 'interactive', img: '/bazaar/frames/01.png', alt: 'Bazaar interactive brand icon still', tags: 'Interactive · Rive', title: 'Bazaar — Interactive Brand Icon Animation', copy: 'A lightweight interactive icon system bringing motion, feedback, and personality to Bazaar’s digital experience.' },
   { href: '/work/maven-investment-partners-explainer/', filters: 'explainer', img: '/13%20project/thumbnail.png', alt: 'Maven Investment Partners thumbnail', tags: 'Investment · Explainer', title: 'Maven Investment Partners — Explainer Animation', copy: 'Communicating trust, growth, and financial expertise through polished branding and clear presentation.' },
   { href: '/work/ismed-clim-climate-health-animation/', filters: 'explainer character', img: '/1st%20project/cover.png', alt: 'ISMED-CLIM cover', tags: 'Climate & Health · Explainer', title: 'ISMED-CLIM — Climate & Public Health Awareness', copy: 'Making climate-health research clear, accessible, and engaging for audiences across the Mediterranean.' },
@@ -1219,6 +1269,7 @@ writePage('services/explainer-videos', explainer);
 writePage('services/saas-product-animation', saas);
 writePage('services/interactive-web-animation', interactive);
 writePage('work', workHub);
+writePage('work/eani-rive-character-animation', eani);
 writePage('work/scouter-app-motion-illustration', scouter);
 writePage(`work/${AUTISM_MEDIATION.slug}`, autismMediation);
 writePage('work/before-health-ai-healthcare-explainer', beforeHealth);
@@ -1258,6 +1309,7 @@ const urls = [
   `https://thefunimation.co/work/${AUTISM_MEDIATION.slug}/`,
   'https://thefunimation.co/work/before-health-ai-healthcare-explainer/',
   'https://thefunimation.co/work/sela-cloud-explainer-video/',
+  'https://thefunimation.co/work/eani-rive-character-animation/',
   'https://thefunimation.co/work/bazaar-interactive-icon-animation/',
   'https://thefunimation.co/contact/',
   ...phase2Urls,
@@ -1271,7 +1323,8 @@ const pageUpdates = new Map([
   ['https://thefunimation.co/contact/', '2026-12-09'],
   ['https://thefunimation.co/industries/healthcare/', '2026-12-09'],
   ['https://thefunimation.co/work/bazaar-interactive-icon-animation/', '2026-12-09'],
-  ['https://thefunimation.co/work/', '2026-11-24'],
+  ['https://thefunimation.co/work/', '2026-12-09'],
+  ['https://thefunimation.co/work/eani-rive-character-animation/', '2026-12-09'],
   [`https://thefunimation.co/work/${AUTISM_MEDIATION.slug}/`, '2026-11-24'],
   ['https://thefunimation.co/work/scouter-app-motion-illustration/', '2026-10-14']
 ]);
