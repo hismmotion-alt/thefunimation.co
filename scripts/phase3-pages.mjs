@@ -1,3 +1,4 @@
+import { primaryNav } from './primary-nav.mjs';
 import { optimizeImages } from './optimize-images.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,28 +45,6 @@ function escape(str) {
     .replace(/"/g, '&quot;');
 }
 
-function nav(current) {
-  const item = (href, label, key) => {
-    const active = current === key ? ' aria-current="page"' : '';
-    return `<a href="${href}"${active}>${label}</a>`;
-  };
-  return `<nav>
-  <div class="nav-inner">
-    <a class="logo" href="/" aria-label="Funimation Studio home">
-      <img src="/Fun!%20logo%20dark.svg" alt="Funimation Studio">
-    </a>
-    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">☰</button>
-    <div class="nav-links" id="primaryNav">
-      ${item('/work/', 'Work', 'work')}
-      ${item('/services/', 'Services', 'services')}
-      ${item('/process/', 'Process', 'process')}
-      ${item('/about/', 'About', 'about')}
-      ${item('/contact/', 'Get a free consultation', 'contact').replace('<a ', '<a class="btn-primary" ')}
-    </div>
-  </div>
-</nav>`;
-}
-
 function footer() {
   return `<footer>
   <div class="footer-inner">
@@ -92,7 +71,7 @@ function footer() {
       <a href="/services/interactive-web-animation/">Web Animation</a>
       <a href="/services/app-motion-design/">App Motion</a>
       <a href="/services/character-animation/">Character Animation</a>
-      <a href="/services/motion-graphics/">Motion Graphics</a>
+      <a href="/industries/healthcare/">Healthcare Animation</a>
     </div>
     <div class="footer-col">
       <h6>Contact</h6>
@@ -222,7 +201,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)
 </head>
 <body${bodyAttrs ? ` ${bodyAttrs}` : ''}>
 <div class="scroll-progress" aria-hidden="true"></div>
-${nav(current)}
+${primaryNav(canonical)}
 ${body}
 ${footer()}
 <script src="/js/site.js" defer></script>

@@ -1,3 +1,4 @@
+import { primaryNav } from './primary-nav.mjs';
 import { optimizeImages } from './optimize-images.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,28 +51,6 @@ function escape(str) {
     .replace(/"/g, '&quot;');
 }
 
-function nav(current) {
-  const item = (href, label, key) => {
-    const active = current === key ? ' aria-current="page"' : '';
-    return `<a href="${href}"${active}>${label}</a>`;
-  };
-  return `<nav>
-  <div class="nav-inner">
-    <a class="logo" href="/" aria-label="Funimation Studio home">
-      <img src="/Fun!%20logo%20dark.svg" alt="Funimation Studio">
-    </a>
-    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primaryNav">☰</button>
-    <div class="nav-links" id="primaryNav">
-      ${item('/work/', 'Work', 'work')}
-      ${item('/services/', 'Services', 'services')}
-      ${item('/process/', 'Process', 'process')}
-      ${item('/about/', 'About', 'about')}
-      ${item('/contact/', 'Get a free consultation', 'contact').replace('<a ', '<a class="btn-primary" ')}
-    </div>
-  </div>
-</nav>`;
-}
-
 function footer() {
   return `<footer>
   <div class="footer-inner">
@@ -98,7 +77,7 @@ function footer() {
       <a href="/services/interactive-web-animation/">Web Animation</a>
       <a href="/services/app-motion-design/">App Motion</a>
       <a href="/services/character-animation/">Character Animation</a>
-      <a href="/services/motion-graphics/">Motion Graphics</a>
+      <a href="/industries/healthcare/">Healthcare Animation</a>
     </div>
     <div class="footer-col">
       <h6>Contact</h6>
@@ -258,7 +237,7 @@ ${extraHead}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}${bodyAttrs ? ` ${bodyAttrs}` : ''}>
 <div class="scroll-progress" aria-hidden="true"></div>
-${nav(current)}
+${primaryNav(canonical)}
 ${body}
 ${footer()}
 <script src="/js/site.js" defer></script>
@@ -291,15 +270,15 @@ function writePage(rel, html) {
 
 const servicesHub = page({
   title: 'Animation Services for SaaS & Products | Funimation',
-  description: 'Explainer videos, SaaS product animation, interactive web motion, and custom animation from Funimation. Serving startups across the US & Canada.',
+  description: 'Explore Funimation Studio’s healthcare animation, explainer videos, and interactive motion for websites and apps. See examples for hospitals and product teams.',
   canonical: 'https://thefunimation.co/services/',
   current: 'services',
-  schema: [serviceSchema('Animation services', 'Animation production', 'https://thefunimation.co/services/', 'Custom explainer videos, product animation, and interactive web motion for SaaS companies and startups.')],
+  schema: [serviceSchema('Animation services', 'Animation production', 'https://thefunimation.co/services/', 'Healthcare animation, explainer videos, product animation, and interactive web motion for healthcare organizations and SaaS companies.')],
   body: `<header class="page-hero">
   <div class="section-inner">
     <p class="page-kicker">Services</p>
     <h1>Animation that makes your product make sense.</h1>
-    <p class="lead">Funimation is an animation studio for SaaS companies, startups, product teams, and growing brands. We create explainer videos, product animation, interactive web animation, app motion, character animation, and motion graphics that make complex ideas easier to understand and digital products more engaging.</p>
+    <p class="lead">We make explainer videos, product demos, and character animation for SaaS and healthcare teams. We also design interactive motion for websites and apps, from onboarding sequences to animated icons.</p>
     ${HERO_CTAS}
   </div>
 </header>
@@ -366,10 +345,10 @@ ${proofStrip({
         <p>A memorable character can make a product easier to connect with. Our character animation studio creates custom characters, mascots, brand personalities, and story-driven scenes for product experiences, explainers, campaigns, and educational content.</p>
         <span class="service-more">Explore service →</span>
       </a>
-      <a class="service-card" href="/services/motion-graphics/">
-        <div class="service-icon" style="background:rgba(255,107,53,0.08)">✨</div>
-        <h3>Motion Graphics</h3>
-        <p>Our motion graphics studio creates animated visuals for product launches, presentations, ads, social media, websites, and marketing campaigns. We use typography, illustration, icons, data, and movement to make information more engaging without losing clarity.</p>
+      <a class="service-card" href="/industries/healthcare/">
+        <div class="service-icon" style="background:rgba(255,107,53,0.08)">🩺</div>
+        <h3>Healthcare Animation</h3>
+        <p>We make healthcare animations that help patients understand their care and help clinicians see how a health technology works. Projects include hospital explainers, healthtech product demos, and public health education.</p>
         <span class="service-more">Explore service →</span>
       </a>
     </div>
@@ -416,7 +395,7 @@ ${proofStrip({
   <div class="section-inner">
     <div class="section-label">Featured Work</div>
     <h2 class="section-title">Animation That Speaks for Itself</h2>
-    <p class="section-desc">Explore real examples of explainer videos, product stories, interactive experiences, character animation, and motion graphics created for startups, SaaS teams, healthcare organizations, and modern brands.</p>
+    <p class="section-desc">Explore real examples of explainer videos, product stories, interactive experiences, character animation, and healthcare animation for startups, product teams, and healthcare organizations.</p>
     <div class="work-grid">
       <a class="work-card" href="/work/sela-cloud-explainer-video/">
         <img src="/4th%20project/cover.png" alt="Sela Cloud explainer animation cover" loading="lazy">
@@ -435,7 +414,7 @@ ${proofStrip({
     <div class="section-label center">FAQ</div>
     <h2 class="section-title center">Frequently Asked Questions</h2>
     ${faq([
-      { q: 'What types of animation does Funimation create?', a: 'We create 2D explainer videos, SaaS product animation, interactive web animation, app motion design, character animation, motion graphics, Rive animation, and Lottie animation.' },
+      { q: 'What types of animation does Funimation create?', a: 'We create 2D explainer videos, SaaS product animation, interactive web animation, app motion design, character animation, healthcare animation, Rive animation, and Lottie animation.' },
       { q: 'Do you work with SaaS companies and startups?', a: 'Yes. SaaS and startup teams are a core focus. We create animation for product launches, feature education, onboarding, websites, sales, and marketing.' },
       { q: 'Can you create animation for websites and apps?', a: 'Yes. We create interactive website motion, UI animation, micro-interactions, Rive and Lottie assets, and app-focused motion.' },
       { q: 'Is every animation custom?', a: 'Yes. Funimation’s work is custom-created around the client’s product, audience, message, and visual identity.' },
@@ -1005,7 +984,7 @@ const workHub = page({
       { q: 'What can I see in the Funimation portfolio?', a: 'Our work includes explainer videos, SaaS product animation, interactive web animation, app motion design, motion graphics, and character animation.' },
       { q: 'Do you have a SaaS animation portfolio?', a: 'Yes. The portfolio features SaaS and product projects, including UI-led stories, software demonstrations, and feature-focused animation.' },
       { q: 'Can I request a project similar to something in your portfolio?', a: 'Yes. If you like a particular storytelling approach, animation style, character treatment, or UI animation technique, we can discuss how that approach could be adapted to your product and brand.' },
-      { q: 'Where can I learn more about your services?', a: 'Explore the Services page for explainer videos, SaaS product animation, interactive web animation, app motion, motion graphics, and character animation.' }
+      { q: 'Where can I learn more about your services?', a: 'Explore the Services page for explainer videos, SaaS product animation, interactive web animation, app motion, healthcare animation, and character animation.' }
     ])}
   </div>
 </section>
@@ -1250,7 +1229,7 @@ const contact = page({
               <option>SaaS Product Animation</option>
               <option>Interactive Web Animation</option>
               <option>App Motion Design</option>
-              <option>Motion Graphics</option>
+              <option>Healthcare Animation</option>
               <option>Character Animation</option>
               <option>Other</option>
             </select>
@@ -1322,7 +1301,7 @@ const contact = page({
       </article>
       <a class="service-card" href="/services/app-motion-design/"><h3>App Motion Design</h3><p>Onboarding, UI motion, and micro-interactions.</p></a>
       <a class="service-card" href="/services/character-animation/"><h3>Character Animation</h3><p>Mascots, companions, and story-driven characters.</p></a>
-      <a class="service-card" href="/services/motion-graphics/"><h3>Motion Graphics</h3><p>Campaign, social, and presentation animation.</p></a>
+      <a class="service-card" href="/industries/healthcare/"><h3>Healthcare Animation</h3><p>Explainers for patients, care teams, and healthtech products.</p></a>
     </div>
   </div>
 </section>

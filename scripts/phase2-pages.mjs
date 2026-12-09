@@ -385,7 +385,7 @@ ${proofStrip({
       <a class="service-card" href="/services/interactive-web-animation/"><h3>Interactive Web Animation</h3><p>Website motion, scroll experiences, Rive, Lottie, and interactive storytelling.</p><span class="service-more">Explore service →</span></a>
       <a class="service-card" href="/services/app-motion-design/"><h3>App Motion Design</h3><p>UI motion, onboarding animation, transitions, and micro-interactions.</p><span class="service-more">Explore service →</span></a>
       <a class="service-card" href="/services/character-animation/"><h3>Character Animation</h3><p>Custom characters, mascots, brand personalities, and story-driven animation.</p><span class="service-more">Explore service →</span></a>
-      <a class="service-card" href="/services/motion-graphics/"><h3>Motion Graphics</h3><p>Animated typography, illustrations, product visuals, campaigns, and social content.</p><span class="service-more">Explore service →</span></a>
+      <a class="service-card" href="/industries/healthcare/"><h3>Healthcare Animation</h3><p>Patient education videos, healthtech explainers, and public health campaigns.</p><span class="service-more">Explore service →</span></a>
     </div>
   </div>
 </section>
