@@ -689,6 +689,13 @@ const eaniPlayer = `<iframe src="https://embed.rivelink.wasmer.app/player.html?s
         title="EANI character animation with interactive emotion buttons"
         width="2486" height="2199" loading="lazy" allow="autoplay"></iframe>`;
 
+const bazaarPreviewIcons = [
+  { index: 0, label: 'Layered bear stickers' },
+  { index: 3, label: 'Shipping box' },
+  { index: 5, label: 'T-shirt printer' },
+  { index: 10, label: 'Folded brochure' }
+];
+
 const interactive = page({
   title: 'Rive & Lottie Animation Studio in Los Angeles | Funimation',
   description: 'Explore interactive Rive character animation, Lottie UI motion, and animated icons for websites and apps. Try EANI and see Funimation Studio’s work in Los Angeles.',
@@ -698,23 +705,38 @@ const interactive = page({
   current: 'services',
   schema: [serviceSchema('Interactive web animation', 'Rive and Lottie animation', 'https://thefunimation.co/services/interactive-web-animation/', 'Interactive Rive characters, animated icons, and Lottie UI animation for websites and apps.')],
   bodyAttrs: 'data-motion-lite',
-  body: `<header class="page-hero">
+  body: `<header class="page-hero interactive-hero">
   <div class="section-inner">
     <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/services/">Services</a><span>/</span><span>Interactive Web Animation</span></nav>
     <p class="page-kicker">Funimation Studio · Los Angeles</p>
     <h1>Rive and Lottie animation for websites and apps</h1>
-    <p class="lead">We build Rive characters that react to a tap and Lottie animations for onboarding, icons, and product interfaces. Try EANI’s expressions below or explore the interactive icons we made for Bazaar.</p>
+    <p class="lead">We create interactive Rive characters and icons, and Lottie animations for onboarding and product interfaces.</p>
+    <div class="interactive-projects">
+      <article class="interactive-project" id="eani" aria-labelledby="eani-title">
+        <div class="interactive-project-media eani-demo">
+          ${eaniPlayer}
+        </div>
+        <div class="interactive-project-copy">
+          <h2 id="eani-title"><a href="/work/eani-rive-character-animation/">EANI’s interactive character <span aria-hidden="true">→</span></a></h2>
+          <p>Choose an emotion to see how EANI, an English practice companion, changes expression. A Rive state machine connects each button to a character reaction.</p>
+        </div>
+      </article>
+      <article class="interactive-project" aria-labelledby="bazaar-title">
+        <div class="interactive-project-media bazaar-preview" data-rive-hover>
+          ${bazaarPreviewIcons.map(({ index, label }) => `<div class="rive-embed-card">
+            <img class="rive-poster" src="${BAZAAR_ICONS[index].frame}" alt="${label}" width="800" height="800" decoding="async">
+            <iframe data-src="${BAZAAR_ICONS[index].src}" title="Bazaar animation — ${label}" loading="lazy"></iframe>
+          </div>`).join('\n          ')}
+        </div>
+        <div class="interactive-project-copy">
+          <h2 id="bazaar-title"><a href="/work/bazaar-interactive-icon-animation/#interactive-icons">Bazaar’s animated icons <span aria-hidden="true">→</span></a></h2>
+          <p>Hover or tap an icon to explore the motion we designed for Bazaar, from a box opening to a brochure unfolding.</p>
+        </div>
+      </article>
+    </div>
     ${HERO_CTAS}
   </div>
 </header>
-${proofStrip({
-  stills: [
-    { src: '/bazaar/frames/01.png', alt: 'Bazaar interactive icon still' },
-    { src: '/bazaar/frames/02.png', alt: 'Bazaar interactive icon still' },
-    { src: '/bazaar/frames/03.png', alt: 'Bazaar interactive icon still' }
-  ],
-  label: 'Interactive icon stills from Bazaar'
-})}
 <section class="section" style="background:#fff">
   <div class="section-inner copy-block">
     <h2 class="section-title">Motion That Responds to the User</h2>
@@ -739,23 +761,6 @@ ${proofStrip({
   <div class="section-inner copy-block">
     <h2 class="section-title">Rive and Lottie Animation for Modern Products</h2>
     <p>An onboarding screen might need a short looping illustration. A character like EANI needs to respond each time someone picks a different expression. We use Lottie for playback and Rive state machines for interactions like these.</p>
-    <figure class="eani-demo" id="eani">
-      <figcaption>
-        <h3><a href="/work/eani-rive-character-animation/">EANI’s interactive Rive character</a></h3>
-        <p>Choose Happy, Curious, or Talking to see EANI change expression.</p>
-      </figcaption>
-      ${eaniPlayer}
-    </figure>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title">Case study: Bazaar interactive icon system</h2>
-    <p class="section-desc">Static art first — a small illustrative preview, not a hero embed. Open the case study to enable the Rive runtime.</p>
-    <div class="rive-embed-card rive-illustrative">
-      <img class="rive-poster" src="/bazaar/frames/01.png" alt="Bazaar brand icon, static art frame" width="800" height="800" loading="lazy" decoding="async">
-    </div>
-    <p style="margin-top:20px"><a href="/work/bazaar-interactive-icon-animation/" class="btn-secondary">See our work</a></p>
   </div>
 </section>
 <section class="section" style="background:#fff">
