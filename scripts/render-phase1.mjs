@@ -696,7 +696,84 @@ const bazaarPreviewIcons = [
   { index: 10, label: 'Folded brochure' }
 ];
 
+const interactiveProcessSteps = [
+  {
+    key: 'discovery', name: 'Discovery',
+    copy: 'We map your audience, goals, and technical constraints to find the moments where motion can help.',
+    art: `<rect x="27" y="19" width="60" height="45" rx="5" fill="white"/>
+              <path d="M28 30h58"/><circle cx="34" cy="25" r="1.3" class="ink-dot"/><circle cx="40" cy="25" r="1.3" class="ink-dot"/>
+              <path d="M34 39h21m-21 7h16m-16 7h20" class="faint"/>
+              <g class="scan"><path d="m81 55 15 13" stroke-width="7"/><path d="m82 55 13 11" class="accent-line" stroke-width="3"/>
+                <circle cx="70" cy="45" r="16" class="tint"/><path d="m62 49 6-9 5 5 6-8" class="accent-line"/>
+              </g>`
+  },
+  {
+    key: 'planning', name: 'Motion Planning',
+    copy: 'We map what triggers each animation and sketch how one state moves into the next.',
+    art: `<path d="M23 61V21m0 40h76" class="faint"/>
+              <path d="M29 55C58 55 61 24 91 24" stroke-width="3"/>
+              <g class="faint"><path d="m29 55 21 0m21-31h20"/><circle cx="50" cy="55" r="2.5" fill="white"/><circle cx="71" cy="24" r="2.5" fill="white"/></g>
+              <path d="m29 49 6 6-6 6-6-6Zm62-31 6 6-6 6-6-6Z" class="tint"/>
+              <circle class="plan-dot accent-fill" cx="29" cy="55" r="5"/>`
+  },
+  {
+    key: 'design', name: 'Design',
+    copy: 'We draw the characters, icons, and interface states, then set the visual direction for motion.',
+    art: `<path d="M23 62C38 62 41 54 49 49s15-8 27-8" class="faint" stroke-dasharray="2 4"/>
+              <path d="M23 62C38 62 41 54 49 49s15-8 27-8" class="draw-line accent-line" pathLength="1" stroke-width="3.5"/>
+              <g class="pen"><path d="m76 41 6-19 12 12Z" fill="white"/><path d="m82 22 9-9 12 12-9 9Z" class="tint"/>
+                <path d="m76 41 11-11"/><circle cx="87" cy="30" r="2" fill="white"/></g>
+              <rect x="20" y="59" width="6" height="6" rx="1" fill="white"/>`
+  },
+  {
+    key: 'prototype', name: 'Prototype &amp; Animate',
+    copy: 'We build a working prototype and refine the timing and feedback as you try it.',
+    art: `<rect x="24" y="18" width="71" height="49" rx="6" fill="white"/>
+              <path d="M25 29h69"/><circle cx="32" cy="24" r="1.2" class="ink-dot"/><circle cx="38" cy="24" r="1.2" class="ink-dot"/>
+              <g class="play-tile"><rect x="43" y="35" width="30" height="23" rx="6" class="tint"/><path d="m55 41 9 5.5-9 5.5Z" class="accent-fill"/></g>
+              <path class="play-rays accent-line" d="m76 35 4-3m-3 9 5-1"/>
+              <path class="pointer" d="m73 49 4 20 5-7 8-2Z" fill="white"/>`
+  },
+  {
+    key: 'handoff', name: 'Handoff',
+    copy: 'Your developers receive the animation files, a list of interaction states, and notes on how to connect them.',
+    art: `<path d="M26 36a4 4 0 0 1 4-4h18l6 5h34a4 4 0 0 1 4 4v22H26Z" class="tint"/>
+              <g class="handoff-file"><path d="M48 18h17l9 9v28H48Z" fill="white"/><path d="M65 18v10h9" class="faint"/><path d="m53 37 4 4 9-9" class="accent-line"/></g>
+              <path d="M23 44h73l-6 19a5 5 0 0 1-5 4H33a5 5 0 0 1-5-4Z" class="tint"/>
+              <path d="M50 53h19" class="accent-line" stroke-width="3"/>`
+  }
+];
+
+function interactiveProcessSection() {
+  const steps = interactiveProcessSteps.map(({ key, name, copy, art }, index) => `<li>
+        <button type="button" disabled class="process-scene scene-${key}" aria-label="Play the ${name} animation">
+          <svg viewBox="0 0 120 82" aria-hidden="true" focusable="false">
+            ${art}
+          </svg>
+        </button>
+        <div class="process-cue" aria-hidden="true"><span>0${index + 1}</span></div>
+        <h3>${name}</h3>
+        <p>${copy}</p>
+      </li>`).join('\n      ');
+  return `<section class="section animation-process" id="animation-process" aria-labelledby="animation-process-title">
+  <div class="section-inner">
+    <div class="process-heading">
+      <h2 class="section-title" id="animation-process-title">Our Interactive Animation Process</h2>
+      <div class="process-controls" hidden>
+        <button type="button" data-step-back aria-label="Previous process step" aria-controls="process-sequence"><span aria-hidden="true">←</span></button>
+        <button type="button" data-step-next aria-label="Next process step" aria-controls="process-sequence"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <ol class="process-sequence" id="process-sequence" role="list">
+      ${steps}
+    </ol>
+    <a href="/process/" class="btn-secondary">Explore Our Process</a>
+  </div>
+</section>`;
+}
+
 const interactive = page({
+  extraHead: '<link rel="stylesheet" href="/css/interactive-process.css">\n<script type="module" src="/js/interactive-process.js"></script>',
   title: 'Rive & Lottie Animation Studio in Los Angeles | Funimation',
   description: 'Explore interactive Rive character animation, Lottie UI motion, and animated icons for websites and apps. Try EANI and see Funimation Studio’s work in Los Angeles.',
   canonical: 'https://thefunimation.co/services/interactive-web-animation/',
@@ -775,19 +852,7 @@ const interactive = page({
     </div>
   </div>
 </section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title">Our Interactive Animation Process</h2>
-    <div class="process-list">
-      <div class="process-item"><div class="step-num">01</div><div><strong>Discovery</strong><p>We understand your website, product, audience, goals, technical requirements, and existing design system.</p></div></div>
-      <div class="process-item"><div class="step-num">02</div><div><strong>Motion Planning</strong><p>We identify where animation can improve the experience and define the interaction behavior.</p></div></div>
-      <div class="process-item"><div class="step-num">03</div><div><strong>Design</strong><p>We create the visual assets, motion language, interaction states, and animation direction.</p></div></div>
-      <div class="process-item"><div class="step-num">04</div><div><strong>Prototype &amp; Animate</strong><p>We build the approved interactions and refine timing, transitions, responsiveness, and user feedback.</p></div></div>
-      <div class="process-item"><div class="step-num">05</div><div><strong>Handoff</strong><p>We prepare implementation-ready assets and documentation for your development team, based on the agreed technical approach.</p></div></div>
-    </div>
-    <p style="margin-top:24px"><a href="/process/" class="btn-secondary">Explore Our Process</a></p>
-  </div>
-</section>
+${interactiveProcessSection()}
 <section class="section" style="background:#fff">
   <div class="section-inner copy-block">
     <h2 class="section-title">Built for SaaS, Product and Brand Websites</h2>
