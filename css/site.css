@@ -2077,7 +2077,7 @@
   .bazaar-preview .rive-poster { padding: 8%; background: #fff; }
   .interactive-project-copy { padding: clamp(18px, 2vw, 28px); }
   .interactive-project-copy h2 { margin: 0 0 8px; font-size: clamp(21px, 2.1vw, 29px); line-height: 1.2; }
-  .interactive-project-copy h2 a { color: inherit; }
+  .interactive-project-copy h2 a { display: inline-flex; align-items: baseline; gap: .35em; color: inherit; }
   .interactive-project-copy h2 a span { color: var(--purple); white-space: nowrap; }
   .interactive-project-copy h2 a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .15em; }
   .interactive-project-copy p { margin: 0; font-size: 16px; line-height: 1.6; color: rgba(14,17,22,.78); }
