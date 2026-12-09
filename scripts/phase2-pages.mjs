@@ -1,3 +1,5 @@
+import { saasIndustryPage } from './saas-industry-page.mjs';
+
 export function registerPhase2({
   page,
   faq,
@@ -580,104 +582,7 @@ ${cta('Let’s Make Something People Understand', 'Have a product, feature, idea
 ${cta('Have a Project in Mind? Let’s Build It Step by Step', 'Whether you need an explainer video, SaaS product animation, interactive website experience, app motion, character animation, or motion graphics, a clear process makes the project easier to manage.')}`
   });
 
-  const industry = page({
-    title: 'Animation Studio for SaaS & Startups - Funimation',
-    description: 'Explainer videos and product animation built specifically for SaaS companies and startups. See how we\'ve helped teams launch, convert, and grow.',
-    canonical: 'https://thefunimation.co/industries/saas-startups/',
-    current: 'services',
-    ogImage: 'https://thefunimation.co/4th%20project/cover.png',
-    ogAlt: 'Sela Cloud SaaS explainer by Funimation',
-    schema: [serviceSchema('SaaS and startup animation', 'Animation for SaaS companies', 'https://thefunimation.co/industries/saas-startups/', 'Explainer videos, product animation, and interactive motion for SaaS companies and startups.')],
-    body: `<header class="page-hero">
-  <div class="section-inner">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/industries/">Industries</a><span>/</span><span>SaaS &amp; Startups</span></nav>
-    <p class="page-kicker">SaaS &amp; startups</p>
-    <h1>Animation built for SaaS and startups.</h1>
-    <p class="lead">Explainer videos and product animation built specifically for SaaS companies and startups. We help teams launch, convert, and grow — from a first product story to ongoing feature motion.</p>
-    ${HERO_CTAS}
-  </div>
-</header>
-${proofStrip({
-  video: '/4th%20project/sela-cloud-web.mp4',
-  poster: '/4th%20project/cover.png',
-  stills: [
-    { src: '/13%20project/thumbnail.png', alt: 'Maven Investment Partners explainer still' },
-    { src: '/bazaar/frames/01.png', alt: 'Bazaar interactive product still' }
-  ],
-  label: 'SaaS and startup work'
-})}
-<section class="section" style="background:#fff">
-  <div class="section-inner copy-block">
-    <h2 class="section-title">Software is easier to buy when people can see it</h2>
-    <p>SaaS and startup teams rarely have a simple story. Features stack up, interfaces change, and buyers need to understand value before they ever log in. Funimation is an animation studio for SaaS companies: we turn workflows, dashboards, and new categories into visual stories that sales, marketing, and product can all use.</p>
-    <p>We work with seed teams shipping a first explainer, growth teams launching features every sprint, and product orgs that need a dedicated motion partner instead of building an in-house animation department.</p>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title center">Choose the option that matches where you are</h2>
-    <div class="plans-grid">
-      <article class="plan-card">
-        <h3>Startup Launch</h3>
-        <p>Perfect for founders bringing their first product to market. Clear, polished visuals for your launch, customers, and investors.</p>
-        <p><a href="/services/explainer-videos/" class="service-more">Explainer videos →</a></p>
-      </article>
-      <article class="plan-card">
-        <h3>Growing SaaS</h3>
-        <p>Ongoing motion for feature releases, product updates, and customer education — without restarting the visual language each time.</p>
-        <p><a href="/services/saas-product-animation/" class="service-more">Product animation →</a></p>
-      </article>
-      <article class="plan-card">
-        <h3>Dedicated Animation Team</h3>
-        <p>Consistent, on-demand animation support without building an in-house team. Useful when product marketing never really stops.</p>
-        <p><a href="/contact/" class="service-more">Get a free consultation →</a></p>
-      </article>
-    </div>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner">
-    <h2 class="section-title">Services SaaS teams actually use</h2>
-    <div class="services-grid">
-      <a class="service-card" href="/services/explainer-videos/"><h3>Explainer Videos</h3><p>A homepage or fundraising story that explains the category, the product, and the next step.</p><span class="service-more">Explore service →</span></a>
-      <a class="service-card" href="/services/saas-product-animation/"><h3>SaaS Product Animation</h3><p>Feature launch videos, software demo animation, and walkthroughs for mixed technical audiences.</p><span class="service-more">Explore service →</span></a>
-      <a class="service-card" href="/services/interactive-web-animation/"><h3>Interactive Web Animation</h3><p>Landing-page motion, Rive, and Lottie that help a product site demonstrate itself.</p><span class="service-more">Explore service →</span></a>
-    </div>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title">Work from SaaS, cloud, and product teams</h2>
-    <div class="work-grid">
-      <a class="work-card" href="/work/sela-cloud-explainer-video/"><img src="/4th%20project/cover.png" alt="Sela Cloud" loading="lazy"><div class="work-card-body"><h3>Sela Cloud</h3><p>Cloud and AI services explained for business and technical buyers.</p></div></a>
-      <a class="work-card" href="/work/bazaar-interactive-icon-animation/"><img src="/bazaar/frames/01.png" alt="Bazaar" loading="lazy"><div class="work-card-body"><h3>Bazaar</h3><p>Interactive brand icons that ship in product UI.</p></div></a>
-      <a class="work-card" href="/work/maven-investment-partners-explainer/"><img src="/13%20project/thumbnail.png" alt="Maven" loading="lazy"><div class="work-card-body"><h3>Maven Investment Partners</h3><p>Trust-led explainer for a professional services story.</p></div></a>
-    </div>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner">
-    <h2 class="section-title center">What product teams tell us</h2>
-    <div class="testimonials-grid">
-      <div class="test-card"><p>Funimation transformed our onboarding flow. The animations make our product feel intuitive and premium. Our sign-up-to-activation rate increased 34% after launch.</p><div class="test-author"><div class="test-avatar" style="background:var(--gradient1)">S</div><div class="test-author-info"><h5>Sarah Chen</h5><span>CPO, Payflow</span></div></div></div>
-      <div class="test-card"><p>Working with Funimation was incredibly smooth. They understood our brand instantly and delivered character animations that our users absolutely love.</p><div class="test-author"><div class="test-avatar" style="background:var(--gradient2)">M</div><div class="test-author-info"><h5>Marcus Rivera</h5><span>Founder, Learnie</span></div></div></div>
-      <div class="test-card"><p>The interactive web animations they built for our landing page are stunning. Conversion went up 28% and visitors spend twice as long on the page now.</p><div class="test-author"><div class="test-avatar" style="background:var(--gradient3)">A</div><div class="test-author-info"><h5>Anika Johal</h5><span>Marketing Lead, Nuvem</span></div></div></div>
-    </div>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner">
-    <h2 class="section-title">More industries</h2>
-    <p class="section-desc">The same craft, different buyers. See how we work in healthcare and in AgTech, cloud, and sustainability.</p>
-    <div class="services-grid">
-      <a class="service-card" href="/industries/healthcare/"><h3>Healthcare</h3><p>Patient-facing and clinical-product stories that stay clear without sounding institutional.</p><span class="service-more">Healthcare animation →</span></a>
-      <a class="service-card" href="/industries/agtech-cloud-sustainability/"><h3>AgTech, cloud &amp; sustainability</h3><p>Field systems, cloud platforms, and mission-led products that need to be seen, not just described.</p><span class="service-more">AgTech &amp; cloud →</span></a>
-      <a class="service-card" href="/industries/"><h3>All industries</h3><p>SaaS, healthcare, and AgTech — one studio, the work that matches the brief.</p><span class="service-more">Browse industries →</span></a>
-    </div>
-  </div>
-</section>
-${cta('Building a SaaS product that needs a clearer story?', 'Tell us what you are launching and who needs to understand it. We will help shape the right animation approach.')}`
-  });
+  const industry = page(saasIndustryPage(serviceSchema));
 
   const moreCases = [
     casePage({

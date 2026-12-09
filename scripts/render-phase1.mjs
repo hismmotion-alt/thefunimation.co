@@ -1371,6 +1371,7 @@ const pageUpdates = new Map([
   ['https://thefunimation.co/about/', '2026-12-09'],
   ['https://thefunimation.co/contact/', '2026-12-09'],
   ['https://thefunimation.co/industries/healthcare/', '2026-12-09'],
+  ['https://thefunimation.co/industries/saas-startups/', '2026-12-09'],
   ['https://thefunimation.co/work/bazaar-interactive-icon-animation/', '2026-12-09'],
   ['https://thefunimation.co/work/', '2026-12-09'],
   ['https://thefunimation.co/work/eani-rive-character-animation/', '2026-12-09'],
