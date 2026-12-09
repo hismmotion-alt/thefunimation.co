@@ -734,6 +734,16 @@ ${proofStrip({
     <h2 class="section-title">Rive and Lottie Animation for Modern Products</h2>
     <p>Rive and Lottie give product teams practical ways to bring custom motion into digital interfaces. We design animation with implementation in mind, so the final assets can work as part of the experience rather than as isolated video files.</p>
     <p>Rive is particularly useful when an animation needs to respond to interaction or state changes. Lottie is well suited to lightweight interface animation and reusable motion assets. We can help determine which approach fits the experience, create the animation, and work with your design or development team on the final implementation requirements.</p>
+    <figure class="eani-demo" id="eani">
+      <figcaption>
+        <h3>EANI’s interactive expressions</h3>
+        <p>Choose Happy, Curious, or Talking to see EANI change expression.</p>
+      </figcaption>
+      <iframe src="https://embed.rivelink.wasmer.app/player.html?src=https%3A%2F%2Fraw.githubusercontent.com%2FZoroluffy07%2FEANI-Emotion%2Fmain%2F18%2520OCT%2520EANI%2520SUN.riv&amp;artboard=Eani_Interactive_Showcase&amp;machine=Emotion_Buttons_SM&amp;fit=contain&amp;bg=transparent"
+        title="EANI character animation with interactive emotion buttons"
+        width="2486" height="2199" loading="lazy" allow="autoplay"></iframe>
+      <a href="https://embed.rivelink.wasmer.app/player.html?src=https%3A%2F%2Fraw.githubusercontent.com%2FZoroluffy07%2FEANI-Emotion%2Fmain%2F18%2520OCT%2520EANI%2520SUN.riv&amp;artboard=Eani_Interactive_Showcase&amp;machine=Emotion_Buttons_SM&amp;fit=contain&amp;bg=transparent" target="_blank" rel="noopener noreferrer">Open a larger version of the demo</a>
+    </figure>
   </div>
 </section>
 <section class="section">
@@ -1255,6 +1265,7 @@ const urls = [
 ];
 
 const pageUpdates = new Map([
+  ['https://thefunimation.co/services/interactive-web-animation/', '2026-12-09'],
   ['https://thefunimation.co/', '2026-12-09'],
   ['https://thefunimation.co/about/', '2026-12-09'],
   ['https://thefunimation.co/contact/', '2026-12-09'],

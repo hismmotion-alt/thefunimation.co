@@ -2005,6 +2005,24 @@
   }
   .check-grid p,
   .why-point p { font-size: 16px; }
+  .eani-demo { margin: 32px 0 0; }
+  .eani-demo figcaption p { margin-top: 6px; }
+  .eani-demo iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2486 / 2199;
+    margin: 16px 0 12px;
+    border: 1px solid rgba(14,17,22,.12);
+    border-radius: 16px;
+    background: transparent;
+  }
+  .eani-demo > a {
+    color: var(--purple);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
   .copy-block { max-width: 74ch; }
   .copy-block p + h3 { margin: 28px 0 10px; }
   .copy-block p + p { margin-top: 16px; }
@@ -2373,6 +2391,10 @@ html.lenis body {
 
 .lenis.lenis-smooth iframe {
   pointer-events: none;
+}
+
+.lenis.lenis-smooth .eani-demo iframe {
+  pointer-events: auto;
 }
 
 .lenis.lenis-autoToggle {
