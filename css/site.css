@@ -1921,13 +1921,18 @@
     color: inherit;
   }
   .work-card.is-hidden { display: none; }
-  a.service-card .service-more {
+  .service-card .service-more {
     display: inline-flex;
     margin-top: 16px;
     font-family: var(--font-head);
     font-size: 14px;
     font-weight: 600;
     color: var(--purple);
+  }
+  .service-card > a.service-more,
+  .copy-block .timeline-link {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
   .page-hero {
     padding: 168px 24px 64px;
@@ -2001,6 +2006,7 @@
   .check-grid p,
   .why-point p { font-size: 16px; }
   .copy-block { max-width: 74ch; }
+  .copy-block p + h3 { margin: 28px 0 10px; }
   .copy-block p + p { margin-top: 16px; }
   .copy-block p { font-size: 17px; color: rgba(14,17,22,.8); line-height: 1.75; }
   .split-intro {

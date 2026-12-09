@@ -179,7 +179,7 @@ const BAZAAR_ICONS = [
 ];
 
 function bazaarGallery(items = BAZAAR_ICONS) {
-  return `<section class="rive-project-gallery" data-rive-hover>
+  return `<section class="rive-project-gallery" id="interactive-icons" data-rive-hover>
     <div class="rive-project-head">
       <h3>Icon system</h3>
       <p>Hover an icon to play. The art is ready — two live at a time.</p>
@@ -1045,8 +1045,8 @@ const bazaar = casePage({
 });
 
 const contact = page({
-  title: 'Contact Funimation | Los Angeles Animation Studio',
-  description: 'Start a project with Funimation. Email hello@thefunimation.co, call +1 818 966 4249, or visit 16437 Knapp Street, North Hills.',
+  title: 'Contact Funimation Studio | Los Angeles Animation Studio',
+  description: 'Contact Funimation Studio in Los Angeles for 2D explainer videos, SaaS demos, or interactive Rive and Lottie animation. Tell us your goals and target launch date.',
   canonical: 'https://thefunimation.co/contact/',
   current: 'contact',
   schema: [{
@@ -1077,7 +1077,7 @@ const contact = page({
   }],
   body: `<header class="page-hero">
   <div class="section-inner">
-    <p class="page-kicker">Contact</p>
+    <p class="page-kicker">Funimation Studio · Los Angeles</p>
     <h1>Let’s Talk About Your Project</h1>
     <p class="lead">Tell us what you’re building, what you need to communicate, and where the animation will be used. We’ll help you find the right approach.</p>
   </div>
@@ -1147,7 +1147,7 @@ const contact = page({
       </form>
     </div>
     <aside class="nap-card">
-      <h3>Contact Funimation</h3>
+      <h3>Contact Funimation Studio</h3>
       <div class="nap-list">
         <div>
           <span class="nap-label">Email</span>
@@ -1185,7 +1185,11 @@ const contact = page({
     <div class="services-grid">
       <a class="service-card" href="/services/explainer-videos/"><h3>Explainer Videos</h3><p>Clear 2D stories for products, launches, and education.</p></a>
       <a class="service-card" href="/services/saas-product-animation/"><h3>SaaS Product Animation</h3><p>Feature launches, demos, and product walkthroughs.</p></a>
-      <a class="service-card" href="/services/interactive-web-animation/"><h3>Interactive Web Animation</h3><p>Rive, Lottie, scroll, and website motion.</p></a>
+      <article class="service-card">
+        <h3><a href="/services/interactive-web-animation/">Interactive Web Animation</a></h3>
+        <p>Rive and Lottie animation for websites and apps, from icons that respond to a tap to animated onboarding screens.</p>
+        <a class="service-more" href="/work/bazaar-interactive-icon-animation/#interactive-icons">Try the interactive Rive icons we built for Bazaar</a>
+      </article>
       <a class="service-card" href="/services/app-motion-design/"><h3>App Motion Design</h3><p>Onboarding, UI motion, and micro-interactions.</p></a>
       <a class="service-card" href="/services/character-animation/"><h3>Character Animation</h3><p>Mascots, companions, and story-driven characters.</p></a>
       <a class="service-card" href="/services/motion-graphics/"><h3>Motion Graphics</h3><p>Campaign, social, and presentation animation.</p></a>
@@ -1250,11 +1254,22 @@ const urls = [
   ...phase3Urls
 ];
 
+const pageUpdates = new Map([
+  ['https://thefunimation.co/', '2026-12-09'],
+  ['https://thefunimation.co/about/', '2026-12-09'],
+  ['https://thefunimation.co/contact/', '2026-12-09'],
+  ['https://thefunimation.co/industries/healthcare/', '2026-12-09'],
+  ['https://thefunimation.co/work/bazaar-interactive-icon-animation/', '2026-12-09'],
+  ['https://thefunimation.co/work/', '2026-11-24'],
+  [`https://thefunimation.co/work/${AUTISM_MEDIATION.slug}/`, '2026-11-24'],
+  ['https://thefunimation.co/work/scouter-app-motion-illustration/', '2026-10-14']
+]);
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((loc, i) => `  <url>
     <loc>${loc}</loc>
-    <lastmod>${['https://thefunimation.co/', 'https://thefunimation.co/work/', `https://thefunimation.co/work/${AUTISM_MEDIATION.slug}/`].includes(loc) ? '2026-11-24' : loc.endsWith('/scouter-app-motion-illustration/') ? '2026-10-14' : '2026-09-04'}</lastmod>
+    <lastmod>${pageUpdates.get(loc) ?? '2026-09-04'}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>${i === 0 ? '1.0' : loc.includes('/services/') || loc.includes('/work/') || loc.includes('/contact/') || loc.includes('/about/') || loc.includes('/process/') || loc.includes('/industries/') || loc === 'https://thefunimation.co/blog/' ? '0.8' : '0.7'}</priority>
   </url>`).join('\n')}

@@ -326,8 +326,8 @@ ${cta('Have a Message That Needs More Movement?', 'Whether you need a marketing 
   });
 
   const about = page({
-    title: 'Los Angeles Animation Studio | About Funimation',
-    description: 'Funimation is a Los Angeles animation studio for SaaS and startups. Meet the team, see how we work, and visit us at 16437 Knapp Street, North Hills.',
+    title: 'About Funimation Studio | Los Angeles Animation Studio',
+    description: 'Meet Funimation Studio, a Los Angeles animation team creating 2D explainers, SaaS product demos, and interactive motion for websites and apps.',
     canonical: 'https://thefunimation.co/about/',
     current: 'about',
     schema: [localBusiness, {
@@ -338,9 +338,9 @@ ${cta('Have a Message That Needs More Movement?', 'Whether you need a marketing 
     }],
     body: `<header class="page-hero">
   <div class="section-inner">
-    <p class="page-kicker">About</p>
+    <p class="page-kicker">Funimation Studio · Los Angeles</p>
     <h1>We turn complex ideas into animation people understand.</h1>
-    <p class="lead">Funimation is an animation studio helping SaaS companies, startups, technology teams, and modern brands communicate through motion. We create explainer videos, product animation, interactive web animation, app motion, character animation, and motion graphics built around a clear purpose.</p>
+    <p class="lead">We’re a Los Angeles team of motion designers and animators. We help startups explain a product in 2D, show how a new feature works, and bring characters and interfaces to life on the web and in apps.</p>
     ${HERO_CTAS}
   </div>
 </header>

@@ -406,8 +406,8 @@ ${ctaFn('Not sure which page fits?', 'Tell us the product and who needs to under
   });
 
   const healthcare = pageLite({
-    title: 'Healthcare Animation & Patient Explainers - Funimation',
-    description: 'Healthcare animation for patient education, clinical products, and safety flows. See Before Health, Hancock Health, and related work.',
+    title: 'Healthcare Explainer Videos in Los Angeles | Funimation Studio',
+    description: 'Funimation Studio in Los Angeles makes healthcare explainer videos for hospitals and healthtech startups. See patient education and product films for Hancock Health and Before Health Intelligence.',
     canonical: 'https://thefunimation.co/industries/healthcare/',
     current: 'services',
     ogImage: 'https://thefunimation.co/3rd%20project/cover.png',
@@ -417,8 +417,8 @@ ${ctaFn('Not sure which page fits?', 'Tell us the product and who needs to under
   <div class="section-inner">
     <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/industries/">Industries</a><span>/</span><span>Healthcare</span></nav>
     <p class="page-kicker">Healthcare</p>
-    <h1>Animation that makes care easier to trust.</h1>
-    <p class="lead">Healthcare stories fail when they sound like a brochure or a paper. Funimation turns clinical products, patient education, and safety flows into visual stories people can follow — without inventing claims the work cannot hold.</p>
+    <h1>Healthcare explainer videos for patients and care teams</h1>
+    <p class="lead">Funimation Studio in Los Angeles makes 2D explainer videos for hospitals, public health teams, and healthcare startups. We help patients know what to expect from care and help clinical teams show how a product works.</p>
     ${heroCtas}
   </div>
 </header>
@@ -436,6 +436,9 @@ ${proofFn({
     <h2 class="section-title">Care is easier to choose when people can see it</h2>
     <p>Patients, clinicians, and buyers do not share the same vocabulary. A predictive model, a community hospital network, or a safety app can all be true and still feel distant. We build healthcare animation around the moment someone needs to understand what happens next — not around a generic “medical look.”</p>
     <p>That is the brief behind <a href="/work/before-health-ai-healthcare-explainer/">Before Health Intelligence</a>: wearable data and earlier intervention, told as everyday health moments instead of algorithm slides. It is also the brief behind <a href="/work/hancock-health-explainer-animation/">Hancock Health</a>, where community care had to feel human rather than institutional.</p>
+    <h3>How long does a 60-second healthcare explainer take?</h3>
+    <p>A 60-second healthcare explainer typically takes <strong>10–25 days</strong>. We review the script and storyboard with your team before animation so your clinical reviewer can check terminology and patient instructions. The number of scenes and the time needed for approvals shape the schedule.</p>
+    <p>To <a class="timeline-link" href="/contact/">request a project timeline</a>, share your target launch date and any patient materials or approved script you already have.</p>
   </div>
 </section>
 <section class="section">
@@ -444,8 +447,8 @@ ${proofFn({
     <div class="plans-grid">
       <article class="plan-card">
         <h3>Patient education</h3>
-        <p>Calm, character-led explainers for services, access, and what to expect — the Hancock Health kind of story.</p>
-        <p><a href="/services/explainer-videos/" class="service-more">Explainer videos →</a></p>
+        <p>For Hancock Health, we collaborated with Moov Studio on a character-led film that introduces patients to the network’s community care services.</p>
+        <p><a href="/work/hancock-health-explainer-animation/" class="service-more">Watch the Hancock Health film →</a></p>
       </article>
       <article class="plan-card">
         <h3>Clinical products</h3>
