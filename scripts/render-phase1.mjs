@@ -1,3 +1,4 @@
+import { explainerServicePage } from './explainer-service-page.mjs';
 import { primaryNav } from './primary-nav.mjs';
 import { optimizeImages } from './optimize-images.mjs';
 import fs from 'node:fs';
@@ -425,119 +426,7 @@ ${proofStrip({
 ${cta('Have a Product or Idea That Needs Motion?', 'Whether you need an explainer video company for a launch, a product animation studio for a new feature, or interactive web animation for your website, Funimation can help turn your idea into a clear visual experience.')}`
 });
 
-const explainer = page({
-  title: 'SaaS Explainer Video Company | 2D Explainer Videos - Funimation',
-  description: 'Custom 2D explainer videos for SaaS and startups. We turn complex products into clear, engaging stories that convert. Serving clients across the US & Canada.',
-  canonical: 'https://thefunimation.co/services/explainer-videos/',
-  current: 'services',
-  ogImage: 'https://thefunimation.co/14%20project/cover.webp',
-  ogAlt: 'Scouter 2D explainer video by Funimation',
-  schema: [serviceSchema('Explainer videos', '2D explainer video production', 'https://thefunimation.co/services/explainer-videos/', 'Custom 2D explainer videos for SaaS companies, startups, and modern brands.')],
-  body: `<header class="page-hero">
-  <div class="section-inner">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/services/">Services</a><span>/</span><span>Explainer Videos</span></nav>
-    <p class="page-kicker">Explainer video company</p>
-    <h1>Explainer videos that make complex products feel simple.</h1>
-    <p class="lead">Complex products are easier to understand when the story is clear. Funimation is an explainer video company creating custom 2D explainer video production for SaaS businesses, startups, technology teams, and brands that need to explain what they do, how their product works, and why it matters.</p>
-    ${HERO_CTAS}
-  </div>
-</header>
-${proofStrip({
-  video: '/14%20project/scouter-app.mp4',
-  poster: '/14%20project/cover.webp',
-  stills: [
-    { src: '/3rd%20project/cover.png', alt: 'Before Health Intelligence explainer still' },
-    { src: '/4th%20project/cover.png', alt: 'Sela Cloud explainer still' }
-  ],
-  label: 'Explainer work in motion'
-})}
-<section class="section" style="background:#fff">
-  <div class="section-inner copy-block">
-    <h2 class="section-title">Turn Complex Ideas Into Clear Stories</h2>
-    <p>Your audience should not need a technical background to understand your product. Our explainer video production process takes complex features, workflows, services, and ideas and turns them into simple visual stories. We combine strategy, scripting, storyboard development, custom illustration, character animation, motion design, sound, and editing to create videos that are easy to follow and built around your goals.</p>
-    <p>Whether you are launching a SaaS platform, introducing a new feature, explaining a technical service, or helping customers understand a complicated process, the right explainer video can make your message more approachable. We focus on the information your audience actually needs, so every scene has a purpose.</p>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title center">Explainer Videos We Create</h2>
-    <div class="services-grid">
-      <div class="service-card"><h3>SaaS Explainer Videos</h3><p>As a SaaS explainer video company, we help software teams explain dashboards, workflows, integrations, automation, AI features, and product benefits so prospects understand the product faster.</p></div>
-      <div class="service-card"><h3>2D Explainer Video Production</h3><p>Our 2D explainer video production combines illustration, typography, icons, characters, UI elements, and motion. We create a visual system around your brand rather than relying on generic templates.</p></div>
-      <div class="service-card"><h3>Startup Explainer Video Services</h3><p>Startups often have to explain a new idea before their audience fully understands the category. We help founders communicate the problem, solution, differentiator, and value proposition for websites, pitches, launches, and campaigns.</p></div>
-      <div class="service-card"><h3>Product Explainer Videos</h3><p>Show customers how your product works through a focused visual walkthrough. Product explainer videos can introduce core functionality, demonstrate a workflow, or highlight the value of a specific feature.</p></div>
-      <div class="service-card"><h3>Technical Explainer Videos</h3><p>Technical products can be difficult to communicate through static copy alone. We simplify technical concepts through visual storytelling, diagrams, motion graphics, UI animation, and carefully structured narratives.</p></div>
-      <a class="service-card" href="/services/"><h3>Explore Our Services</h3><p>Explainer videos sit alongside SaaS product animation and interactive web motion. See the full service set if you need more than a single video.</p><span class="service-more">View all services →</span></a>
-    </div>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner copy-block">
-    <h2 class="section-title">What Makes an Explainer Video Work?</h2>
-    <p>Great explainer videos are not simply short animated presentations. They guide the viewer from a problem to a solution and make the value of that solution easy to grasp. We build each video around a clear message, logical story, strong visual direction, and purposeful motion.</p>
-    <p>A strong explainer typically answers a few important questions: What problem does your audience have? Why is it difficult today? What does your product or service change? How does it work? And what should the viewer do next? By answering those questions in the right order, the video can communicate more effectively without overwhelming the audience.</p>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title">Our Explainer Video Production Process</h2>
-    <div class="process-list">
-      <div class="process-item"><div class="step-num">01</div><div><strong>Discovery</strong><p>We learn about your business, audience, product, competitors, and project goals.</p></div></div>
-      <div class="process-item"><div class="step-num">02</div><div><strong>Script</strong><p>We turn your information into a focused narrative with a clear beginning, middle, and end.</p></div></div>
-      <div class="process-item"><div class="step-num">03</div><div><strong>Storyboard</strong><p>We plan each scene so the script and visuals work together before animation begins.</p></div></div>
-      <div class="process-item"><div class="step-num">04</div><div><strong>Design</strong><p>We develop the illustration style, characters, UI elements, typography, color direction, and other visual assets.</p></div></div>
-      <div class="process-item"><div class="step-num">05</div><div><strong>Animation</strong><p>We add movement, transitions, timing, sound design, and polish to bring the approved storyboard to life.</p></div></div>
-      <div class="process-item"><div class="step-num">06</div><div><strong>Delivery</strong><p>We prepare the final video for the channels and formats your team needs, including MP4, web-embed, and Lottie when interactive use is part of the brief.</p></div></div>
-    </div>
-    <p style="margin-top:24px"><a href="/process/" class="btn-secondary">See Our Full Process</a></p>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner">
-    <h2 class="section-title">Why Work With Funimation?</h2>
-    <p class="copy-block">Choosing an explainer video company is about more than finding an animation team. You need a partner that can understand the product, identify the important message, and translate it into visuals your audience can follow. We do not start with a template and force your story into it.</p>
-    <div class="why-points" style="margin-top:28px">
-      <div class="why-point"><div class="check">✓</div><p>Custom scripts and storyboards</p></div>
-      <div class="why-point"><div class="check">✓</div><p>Original visual design and animation</p></div>
-      <div class="why-point"><div class="check">✓</div><p>SaaS and technology experience</p></div>
-      <div class="why-point"><div class="check">✓</div><p>2D character and motion graphics capabilities</p></div>
-      <div class="why-point"><div class="check">✓</div><p>Support for marketing, sales, launch, and education</p></div>
-      <div class="why-point"><div class="check">✓</div><p>Collaboration from concept through final delivery</p></div>
-    </div>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner copy-block">
-    <h2 class="section-title">Where Can You Use an Explainer Video?</h2>
-    <p>An explainer video can support multiple stages of the customer journey. Add one to your homepage to communicate the product quickly. Use it on a product page to explain a feature. Include it in a sales presentation to help prospects understand the value proposition. Use shorter sections or cutdowns for paid campaigns, social media, onboarding, and email marketing.</p>
-    <p>For SaaS companies, explainer videos can also help explain new product features, integrations, technical workflows, and changes to the user experience. Creating one strong core video can give your marketing and sales teams a flexible visual asset that can be adapted for different channels.</p>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner">
-    <h2 class="section-title">See How We Explain Complex Ideas</h2>
-    <p class="section-desc">Featured explainer case studies from healthcare, care, and cloud teams.</p>
-    <div class="work-grid">
-      <a class="work-card" href="/work/before-health-ai-healthcare-explainer/"><img src="/3rd%20project/cover.png" alt="Before Health Intelligence explainer" loading="lazy"><div class="work-card-body"><h3>Before Health Intelligence</h3><p>AI healthcare explainer.</p></div></a>
-      <a class="work-card" href="/work/sela-cloud-explainer-video/"><img src="/4th%20project/cover.png" alt="Sela Cloud explainer" loading="lazy"><div class="work-card-body"><h3>Sela Cloud</h3><p>Cloud and AI explainer.</p></div></a>
-    </div>
-    <p style="margin-top:24px"><a href="/work/" class="btn-primary">See our work</a></p>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title center">Frequently Asked Questions</h2>
-    ${faq([
-      { q: 'How much does an explainer video cost?', a: 'The cost depends on factors such as video length, script complexity, visual style, number of scenes, character work, product UI animation, sound design, and production requirements. We recommend an approach based on your goals and budget rather than a single fixed rate.' },
-      { q: 'How much does a SaaS explainer video cost?', a: 'SaaS explainer video pricing varies by scope. A product-focused video may require UI animation, technical storytelling, and more detailed visual planning. We scope each project individually rather than applying one fixed price.' },
-      { q: 'How long should an explainer video be?', a: 'The ideal length depends on the message and audience. We prioritize clarity and pacing rather than adding scenes simply to reach a specific runtime.' },
-      { q: 'Do you create 2D explainer videos?', a: 'Yes. 2D explainer video production is one of our core capabilities, including custom illustration, character animation, typography, UI animation, and motion graphics.' },
-      { q: 'Do you work with startups?', a: 'Yes. Our startup explainer video services are designed to help new and growing companies communicate products, ideas, and value propositions clearly.' }
-    ])}
-  </div>
-</section>
-${cta('Have a Product That Needs Explaining?', 'Tell us what you are building, who you need to reach, and what you want people to understand. We will help shape the story and create an explainer video that makes the message clear.')}`
-});
+const explainer = page(explainerServicePage(AUTISM_MEDIATION, serviceSchema));
 
 const saas = page({
   title: 'SaaS Product Animation Studio | Feature & Demo Videos - Funimation',
@@ -1366,6 +1255,7 @@ const urls = [
 ];
 
 const pageUpdates = new Map([
+  ['https://thefunimation.co/services/explainer-videos/', '2026-12-09'],
   ['https://thefunimation.co/services/interactive-web-animation/', '2026-12-09'],
   ['https://thefunimation.co/', '2026-12-09'],
   ['https://thefunimation.co/about/', '2026-12-09'],
