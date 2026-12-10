@@ -1,6 +1,8 @@
+import { characterServicePage } from './character-service-page.mjs';
 import { saasIndustryPage } from './saas-industry-page.mjs';
 
 export function registerPhase2({
+  eaniPlayer,
   page,
   faq,
   cta,
@@ -144,96 +146,7 @@ ${proofStrip({
 ${cta('Give Your App a More Natural Sense of Motion', 'Whether you need UI motion design for a new app, micro-interactions for an existing product, or a complete motion system, Funimation can help you plan and create the right animation.')}`
   });
 
-  const character = page({
-    title: 'Character Animation & Mascot Design Studio - Funimation',
-    description: 'Custom character and mascot animation for brands and products. Friendly, memorable characters that make your product feel human.',
-    canonical: 'https://thefunimation.co/services/character-animation/',
-    current: 'services',
-    ogImage: 'https://thefunimation.co/14%20project/cover.webp',
-    ogAlt: 'Scouter character animation by Funimation',
-    schema: [serviceSchema('Character animation', 'Character and mascot animation', 'https://thefunimation.co/services/character-animation/', 'Custom character animation, mascot design, and brand personality for explainers, products, and campaigns.')],
-    body: `<header class="page-hero">
-  <div class="section-inner">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/services/">Services</a><span>/</span><span>Character Animation</span></nav>
-    <p class="page-kicker">Character animation</p>
-    <h1>Characters that make a product feel human.</h1>
-    <p class="lead">Characters can make a complex product feel more human, turn an abstract idea into a story, and give audiences something memorable to connect with. Funimation is a character animation studio creating custom animated characters, mascots, brand personalities, and story-driven scenes for SaaS companies, startups, campaigns, websites, and digital products.</p>
-    ${HERO_CTAS}
-  </div>
-</header>
-${proofStrip({
-  video: '/14%20project/scouter-app.mp4',
-  poster: '/14%20project/cover.webp',
-  stills: [
-    { src: '/10%20project/cover-08.png', alt: 'Buddywerking Vlaanderen character still' },
-    { src: '/2nd%20project/cover.png', alt: 'Hancock Health character still' }
-  ],
-  label: 'Character-led explainer stills'
-})}
-<section class="section" style="background:#fff">
-  <div class="section-inner copy-block">
-    <h2 class="section-title">Create Characters People Remember</h2>
-    <p>A strong character is more than a drawing. It needs a clear personality, visual identity, expressions, movement, and a reason to exist within the story. Funimation develops characters around your brand, audience, and communication goals so they can become useful visual assets rather than one-time illustrations.</p>
-    <p>We can create a character from an early idea or adapt an existing mascot into an animation-ready system. Characters can then appear in explainer videos, product experiences, websites, social content, advertising, educational material, and campaigns.</p>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title center">Character Animation Services</h2>
-    <div class="services-grid">
-      <div class="service-card"><h3>Custom Character Animation</h3><p>Original animated characters for explainers, product stories, campaigns, websites, and digital experiences, with movement and expressions that fit the story.</p></div>
-      <div class="service-card"><h3>Mascot Design and Animation</h3><p>Character concepts, visual development, expressions, poses, and animation for marketing and product applications.</p></div>
-      <div class="service-card"><h3>Brand Mascot Animation</h3><p>Turn an existing mascot into a flexible animated brand asset for social, website sections, campaigns, and product experiences.</p></div>
-      <div class="service-card"><h3>Character Explainer Videos</h3><p>Characters that guide viewers through a product story, customer problem, workflow, or educational message — combined with environments, UI, and motion graphics where needed.</p></div>
-      <div class="service-card"><h3>Product Characters</h3><p>An animated guide, assistant, or supporting character for onboarding, empty states, feature introductions, and product education.</p></div>
-      <div class="service-card"><h3>Character-Based Campaigns</h3><p>A consistent character system that can connect social posts, ads, videos, web content, and launch materials.</p></div>
-    </div>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner copy-block">
-    <h2 class="section-title">From Concept to a Fully Animated Character</h2>
-    <p>Character development starts with understanding what the character needs to communicate. Is it a friendly guide for a SaaS product? A mascot for a consumer brand? A character helping explain a technical process? The answer influences the visual style, proportions, expressions, movement, and supporting environment.</p>
-    <p>We develop the character in stages so the final animation is built on a clear visual foundation — concept exploration, style development, expression sheets, pose studies, and animation tests as the project requires.</p>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title">Our Character Animation Process</h2>
-    <div class="process-list">
-      <div class="process-item"><div class="step-num">01</div><div><strong>Discovery</strong><p>We understand your brand, audience, story, character role, and intended channels.</p></div></div>
-      <div class="process-item"><div class="step-num">02</div><div><strong>Concept</strong><p>We explore the personality, visual direction, silhouette, and overall character idea.</p></div></div>
-      <div class="process-item"><div class="step-num">03</div><div><strong>Character Design</strong><p>We develop the approved character with expressions, poses, details, and supporting visual elements.</p></div></div>
-      <div class="process-item"><div class="step-num">04</div><div><strong>Storyboard</strong><p>We plan how the character will act, move, interact, and support the story.</p></div></div>
-      <div class="process-item"><div class="step-num">05</div><div><strong>Animation</strong><p>We create the final movement, expressions, acting, transitions, and scene animation.</p></div></div>
-      <div class="process-item"><div class="step-num">06</div><div><strong>Delivery</strong><p>We prepare the finished animation and agreed character assets for the required platforms and formats.</p></div></div>
-    </div>
-    <p style="margin-top:24px"><a href="/process/" class="btn-secondary">See Our Process</a></p>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner">
-    <h2 class="section-title">Meet the Characters We’ve Brought to Life</h2>
-    <div class="work-grid">
-      <a class="work-card" href="/work/buddywerking-vlaanderen-social-impact-explainer/"><img src="/10%20project/cover-08.png" alt="Buddywerking character explainer" loading="lazy"><div class="work-card-body"><h3>Buddywerking Vlaanderen</h3><p>Human connection through approachable characters.</p></div></a>
-      <a class="work-card" href="/work/hancock-health-explainer-animation/"><img src="/2nd%20project/cover.png" alt="Hancock Health character explainer" loading="lazy"><div class="work-card-body"><h3>Hancock Health</h3><p>Patient-centered healthcare, told with people first.</p></div></a>
-    </div>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title center">Frequently Asked Questions</h2>
-    ${faq([
-      { q: 'What does a character animation studio do?', a: 'A character animation studio designs and animates characters for videos, brands, digital products, campaigns, websites, and other visual experiences.' },
-      { q: 'Can you create mascot design and animation?', a: 'Yes. We can develop a mascot from concept through design and animation, including poses, expressions, scenes, and movement.' },
-      { q: 'Can you animate an existing character?', a: 'Yes. If you already have a character or mascot, we can review the existing artwork and develop an animation approach around it.' },
-      { q: 'Can a character be used in explainer videos?', a: 'Yes. Characters can guide viewers through a problem, product workflow, customer journey, or educational story and can be combined with UI and motion graphics.' },
-      { q: 'What is a brand mascot animation agency?', a: 'A brand mascot animation agency helps businesses turn a visual mascot into an animated brand asset that can be used across videos, websites, campaigns, social content, and product experiences.' }
-    ])}
-  </div>
-</section>
-${cta('Have a Character in Mind?', 'Whether you are starting with a rough idea, an existing mascot, or a complete character design, Funimation can help turn it into a character that moves, communicates, and works across your brand.')}`
-  });
+  const character = page(characterServicePage(eaniPlayer, serviceSchema));
 
   const motionGraphics = page({
     title: 'Motion Graphics Studio for Marketing & Campaigns - Funimation',

@@ -1094,6 +1094,7 @@ writePage('work/bazaar-interactive-icon-animation', bazaar);
 writePage('contact', contact);
 
 const phase2Urls = registerPhase2({
+  eaniPlayer,
   page,
   faq,
   cta,
@@ -1133,6 +1134,7 @@ const urls = [
 ];
 
 const pageUpdates = new Map([
+  ['https://thefunimation.co/services/character-animation/', '2026-12-09'],
   ['https://thefunimation.co/services/saas-product-animation/', '2026-12-09'],
   ['https://thefunimation.co/services/explainer-videos/', '2026-12-09'],
   ['https://thefunimation.co/services/interactive-web-animation/', '2026-12-09'],
