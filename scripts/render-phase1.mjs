@@ -1,3 +1,4 @@
+import { productAnimationPage } from './product-animation-page.mjs';
 import { explainerServicePage } from './explainer-service-page.mjs';
 import { primaryNav } from './primary-nav.mjs';
 import { optimizeImages } from './optimize-images.mjs';
@@ -428,130 +429,7 @@ ${cta('Have a Product or Idea That Needs Motion?', 'Whether you need an explaine
 
 const explainer = page(explainerServicePage(AUTISM_MEDIATION, serviceSchema));
 
-const saas = page({
-  title: 'SaaS Product Animation Studio | Feature & Demo Videos - Funimation',
-  description: 'Product and SaaS animation for feature launches, onboarding, and app walkthroughs. We help SaaS teams show, not just tell, how their product works.',
-  canonical: 'https://thefunimation.co/services/saas-product-animation/',
-  current: 'services',
-  ogImage: 'https://thefunimation.co/4th%20project/cover.png',
-  ogAlt: 'Sela Cloud SaaS product animation by Funimation',
-  schema: [serviceSchema('SaaS product animation', 'Product animation', 'https://thefunimation.co/services/saas-product-animation/', 'Feature launch videos, software demo animation, and product walkthroughs for SaaS teams.')],
-  body: `<header class="page-hero">
-  <div class="section-inner">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/services/">Services</a><span>/</span><span>SaaS Product Animation</span></nav>
-    <p class="page-kicker">Product animation studio</p>
-    <h1>Product animation that shows what your software does.</h1>
-    <p class="lead">Your software can do a lot. Your audience should not have to figure it all out alone. Funimation is a product animation studio creating custom SaaS product animation, software demo animation, and feature launch videos that show how digital products work and why their features matter.</p>
-    ${HERO_CTAS}
-  </div>
-</header>
-${proofStrip({
-  video: '/4th%20project/sela-cloud-web.mp4',
-  poster: '/4th%20project/cover.png',
-  stills: [
-    { src: '/3rd%20project/cover.png', alt: 'Before Health Intelligence product still' },
-    { src: '/6th%20project/cover.png', alt: 'MTech Systems product still' }
-  ],
-  label: 'Product animation in motion'
-})}
-<section class="section" style="background:#fff">
-  <div class="section-inner copy-block">
-    <h2 class="section-title">Show Your Product, Not Just Your Screenshots</h2>
-    <p>Static screenshots can show what a product looks like, but animation can show what it does. Funimation helps SaaS and product teams turn interfaces, workflows, features, and technical ideas into visual stories that are easier for prospects, customers, and internal teams to understand.</p>
-    <p>Our SaaS product animation combines product UI, motion graphics, storytelling, and interaction to create focused visual experiences. We can highlight one important feature or build a complete product story around the customer journey. The approach depends on what you need the audience to understand and where the animation will be used.</p>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title center">SaaS Product Animation Services</h2>
-    <div class="services-grid">
-      <div class="service-card"><h3>Product Feature Animation</h3><p>Show a feature from start to finish. We animate product interfaces, actions, transitions, and outcomes so viewers can understand how the feature works without navigating the software themselves.</p></div>
-      <div class="service-card"><h3>Software Demo Animation</h3><p>A software demo animation can communicate a product workflow in a concise, controlled format. We highlight the screens and actions that matter most while removing the distractions that often come with a live product demo.</p></div>
-      <div class="service-card"><h3>Feature Launch Video</h3><p>A feature launch video can help marketing, sales, customer success, and product teams communicate an update consistently across your website, campaigns, presentations, and social channels.</p></div>
-      <div class="service-card"><h3>Product Walkthroughs</h3><p>Use animation to guide viewers through onboarding, a core workflow, or a new user journey. We can combine UI animation with illustrations, characters, diagrams, and motion graphics when the product story needs more context.</p></div>
-      <div class="service-card"><h3>SaaS Marketing Animation</h3><p>Turn product functionality into marketing content that explains value rather than simply listing features. These animations can support landing pages, paid campaigns, email, sales enablement, events, and product marketing.</p></div>
-      <a class="service-card" href="/services/"><h3>Explore Our Services</h3><p>Need a broader explainer or interactive web motion as well? See how product animation fits the rest of the studio.</p><span class="service-more">View all services →</span></a>
-    </div>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner copy-block">
-    <h2 class="section-title">Explain the Feature and the Value Behind It</h2>
-    <p>Product animation works best when it answers more than “what does this button do?” We focus on the reason the feature matters to the user. What problem does it solve? What changes after the user adopts it? How does it fit into the larger workflow?</p>
-    <p>By connecting interface actions with user outcomes, animation can make a feature easier to remember. A good product story can move from the customer’s challenge to the product workflow, then show the result in a way that feels quick and intuitive.</p>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title">One Animation, Multiple Business Uses</h2>
-    <p class="section-desc">A well-planned SaaS product animation can support more than one campaign. We plan the story and visual assets with these uses in mind.</p>
-    <div class="services-grid">
-      <div class="service-card"><h3>Marketing</h3><p>Feature pages, launch campaigns, and paid content that show the product in motion.</p></div>
-      <div class="service-card"><h3>Sales</h3><p>Presentations and demos when a live walkthrough is not practical.</p></div>
-      <div class="service-card"><h3>Product</h3><p>Internal alignment on what a release actually does.</p></div>
-      <div class="service-card"><h3>Customer success</h3><p>Shorter sections for education, onboarding, and help content.</p></div>
-    </div>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner">
-    <h2 class="section-title">Our SaaS Product Animation Process</h2>
-    <div class="process-list">
-      <div class="process-item"><div class="step-num">01</div><div><strong>Product Discovery</strong><p>We learn how the product works, who uses it, what feature needs attention, and what outcome the animation should support.</p></div></div>
-      <div class="process-item"><div class="step-num">02</div><div><strong>Story &amp; Script</strong><p>We turn the product information into a focused narrative that connects functionality with customer value.</p></div></div>
-      <div class="process-item"><div class="step-num">03</div><div><strong>Storyboard &amp; UI Planning</strong><p>We map the scenes, interface states, camera movement, transitions, and supporting visual elements.</p></div></div>
-      <div class="process-item"><div class="step-num">04</div><div><strong>Visual Design</strong><p>We adapt your existing brand and product design or create a custom visual direction for the animation.</p></div></div>
-      <div class="process-item"><div class="step-num">05</div><div><strong>Animation</strong><p>We animate the UI, transitions, typography, illustrations, characters, and other elements required by the story.</p></div></div>
-      <div class="process-item"><div class="step-num">06</div><div><strong>Review &amp; Delivery</strong><p>We refine the animation through the agreed review stages and prepare final assets for your intended channels.</p></div></div>
-    </div>
-    <p style="margin-top:24px"><a href="/process/" class="btn-secondary">See Our Process</a></p>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title">Why Choose Funimation as Your Product Animation Studio?</h2>
-    <p class="copy-block">Software animation needs a different approach from a generic promotional video. The audience needs to understand an interface, workflow, or technical concept while still seeing the value behind it. We can work from product screenshots, Figma files, prototypes, existing brand guidelines, or a product demonstration.</p>
-    <div class="why-points" style="margin-top:28px">
-      <div class="why-point"><div class="check">✓</div><p>SaaS and digital product focus</p></div>
-      <div class="why-point"><div class="check">✓</div><p>Custom product UI animation</p></div>
-      <div class="why-point"><div class="check">✓</div><p>Feature launch video production</p></div>
-      <div class="why-point"><div class="check">✓</div><p>Software demo animation</p></div>
-      <div class="why-point"><div class="check">✓</div><p>2D motion graphics and illustration</p></div>
-      <div class="why-point"><div class="check">✓</div><p>Collaboration with product and marketing teams</p></div>
-    </div>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner copy-block">
-    <h2 class="section-title">Where to Use SaaS Product Animation</h2>
-    <p>Use product animation wherever your audience needs to understand software quickly. Add it to a homepage to demonstrate the product at a glance. Place it on a feature page to explain a specific workflow. Use it in a launch campaign to introduce a new capability. Add it to a sales deck when a live demo is not practical.</p>
-    <p>Product animation can also support onboarding, customer education, help content, social media, paid advertising, webinars, and internal presentations. The same core story can often be edited or repurposed into shorter pieces for different channels.</p>
-    <p style="margin-top:20px"><a href="/contact/" class="btn-primary">Get a free consultation</a></p>
-  </div>
-</section>
-<section class="section">
-  <div class="section-inner">
-    <h2 class="section-title">See Product Stories in Motion</h2>
-    <div class="work-grid">
-      <a class="work-card" href="/work/sela-cloud-explainer-video/"><img src="/4th%20project/cover.png" alt="Sela Cloud product story" loading="lazy"><div class="work-card-body"><h3>Sela Cloud</h3><p>Cloud and AI services explained for mixed audiences.</p></div></a>
-      <a class="work-card" href="/work/before-health-ai-healthcare-explainer/"><img src="/3rd%20project/cover.png" alt="Before Health product story" loading="lazy"><div class="work-card-body"><h3>Before Health Intelligence</h3><p>Predictive healthcare technology, made approachable.</p></div></a>
-    </div>
-  </div>
-</section>
-<section class="section" style="background:#fff">
-  <div class="section-inner">
-    <h2 class="section-title center">Frequently Asked Questions</h2>
-    ${faq([
-      { q: 'What is SaaS product animation?', a: 'SaaS product animation uses motion, product UI, visual storytelling, and design to explain how software works or demonstrate the value of a feature.' },
-      { q: 'What does a product animation studio create?', a: 'A product animation studio can create feature animations, software demos, product walkthroughs, launch videos, UI motion, and other visual content designed around a digital product.' },
-      { q: 'Can you create a software demo animation from our existing product?', a: 'Yes. We can work from screenshots, product recordings, Figma files, prototypes, or live product demonstrations to plan the animation.' },
-      { q: 'Can you create a feature launch video?', a: 'Yes. We can create feature launch videos that explain what changed, why it matters, and how customers can use the new functionality.' },
-      { q: 'How much does product animation cost?', a: 'Pricing depends on the scope, number of scenes, animation complexity, UI detail, storytelling requirements, and final deliverables. We recommend scoping the project around your specific goal rather than using a one-size-fits-all price.' }
-    ])}
-  </div>
-</section>
-${cta('Have a SaaS Product That Needs a Better Story?', 'Whether you are launching a new feature, improving your homepage, supporting sales, or explaining a complex workflow, Funimation can turn your product into a clear visual story.')}`
-});
+const saas = page(productAnimationPage(SCOUTER_PROJECT, serviceSchema));
 
 const eaniPlayer = `<iframe src="https://embed.rivelink.wasmer.app/player.html?src=https%3A%2F%2Fraw.githubusercontent.com%2FZoroluffy07%2FEANI-Emotion%2Fmain%2F18%2520OCT%2520EANI%2520SUN.riv&amp;artboard=Eani_Interactive_Showcase&amp;machine=Emotion_Buttons_SM&amp;fit=contain&amp;bg=transparent"
         title="EANI character animation with interactive emotion buttons"
@@ -1255,6 +1133,7 @@ const urls = [
 ];
 
 const pageUpdates = new Map([
+  ['https://thefunimation.co/services/saas-product-animation/', '2026-12-09'],
   ['https://thefunimation.co/services/explainer-videos/', '2026-12-09'],
   ['https://thefunimation.co/services/interactive-web-animation/', '2026-12-09'],
   ['https://thefunimation.co/', '2026-12-09'],

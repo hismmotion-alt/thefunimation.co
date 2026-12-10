@@ -1,0 +1,36 @@
+.pd-page {
+  --ink: #192e29;
+  --night: #17362c;
+  --sea: #d2f6a9;
+  --mist: #edf4e7;
+  --muted: #465a51;
+}
+.pd-page .hc-hero .crumb { color: #d0ded3; }
+.pd-page .hc-intro > p, .pd-page .hc-feature-desc { color: #e0e9e1; }
+.pd-page .hc-primary { color: #16382a; }
+.pd-page .hc-primary:hover { background: #e1fbc7; }
+.pd-page .hc-feature .hc-player { border: 1px solid #61796b; }
+.pd-page .hc-category, .pd-page .hc-text-link, .pd-page .hc-questions summary::after { color: #286143; }
+.pd-page .hc-feature .hc-category, .pd-page .hc-feature .hc-text-link { color: var(--sea); }
+.pd-chapters { grid-column: 1 / -1; margin-top: 8px; padding-top: 10px; border-top: 1px solid #577265; }
+.pd-chapters p { margin: 0 0 5px; color: #e0e9e1; font-size: 13px; }
+.pd-chapters > div { display: flex; flex-wrap: wrap; gap: 0 15px; }
+.pd-chapters a { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; color: white; font: 600 13px/1.45 var(--font-head); }
+.pd-chapters a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.pd-chapters a span { color: var(--sea); font-variant-numeric: tabular-nums; }
+.pd-frames { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,2.4vw,32px); margin-top: 26px; }
+.pd-frames figure { margin: 0; min-width: 0; }
+.pd-frames img { display: block; width: 100%; aspect-ratio: 16/9; height: auto; object-fit: contain; background: #f9f8f5; border-radius: 10px; }
+.pd-frames figcaption { margin-top: 9px; font: 600 14px/1.5 var(--font-head); }
+.pd-case { display: inline-block; margin-top: 22px; }
+.pd-formats { padding: clamp(48px,6.4vw,88px) 0; }
+.pd-formats dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,3vw,36px); margin: 26px 0 0; }
+.pd-formats dl > div { border-top: 2px solid #b8cfb7; padding-top: 14px; }
+.pd-formats dt { font: 650 clamp(18px,1.8vw,24px)/1.25 var(--font-head); }
+.pd-formats dd, .pd-brief { margin: 10px 0 0; color: var(--muted); font-size: 16px; line-height: 1.62; }
+.pd-brief { margin: 16px 0; max-width: 49ch; }
+.pd-page .hc-planning { background: #f5f7f3; }
+@media (max-width: 660px) {
+  .pd-frames, .pd-formats dl { grid-template-columns: 1fr; }
+  .pd-chapters a { min-height: 44px; }
+}
